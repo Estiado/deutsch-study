@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deutsch-study",
+  "compatibility_date": "2025-05-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "SYNC_DB",
+      "database_name": "deutsch-study-sync",
+      "database_id": "<YOUR_D1_DATABASE_ID>"
+    }
+  ]
+}

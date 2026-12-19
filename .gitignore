@@ -1,0 +1,11 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cloudflare / Local dev
+.wrangler/
+.dev.vars
+node_modules/
+*.log

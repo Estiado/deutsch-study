@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deutsch · 德语口语与堂测</title>
+<link rel="preconnect" href="https://fonts.loli.net" />
+<link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" />
+<style>
+  :root {
+    --canvas: #f6f5f1;
+    --ink: #161513;
+    --ink-2: #3d3a35;
+    --muted: #767168;
+    --crimson: #9d1d20;
+    --sage: #166534;
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-hi: rgba(255, 255, 255, 0.88);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(20, 18, 15, 0.04), 0 10px 34px rgba(20, 18, 15, 0.06);
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-hover: rgba(255, 255, 255, 0.95);
+    --display: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    --serif: "Newsreader", Georgia, "Palatino Linotype", "Book Antiqua", "Noto Sans SC", "Microsoft YaHei UI", serif;
+    --sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--crimson); color: #fff; }
+
+  /* Optical Depth-of-Field Atmospheric Backdrop */
+  .dof-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .dof-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.72;
+    will-change: transform;
+  }
+  .dof-orb.a {
+    width: 62vw; height: 62vw; max-width: 820px; max-height: 820px;
+    top: -22vw; left: -12vw;
+    background: radial-gradient(circle, rgba(235, 212, 180, 0.72) 0%, rgba(235, 212, 180, 0) 70%);
+  }
+  .dof-orb.b {
+    width: 54vw; height: 54vw; max-width: 720px; max-height: 720px;
+    top: -10vw; right: -16vw;
+    background: radial-gradient(circle, rgba(204, 134, 136, 0.32) 0%, rgba(204, 134, 136, 0) 70%);
+  }
+  .dof-orb.c {
+    width: 60vw; height: 50vw; max-width: 860px; max-height: 680px;
+    bottom: -24vw; left: 22vw;
+    background: radial-gradient(circle, rgba(164, 188, 206, 0.34) 0%, rgba(164, 188, 206, 0) 70%);
+  }
+
+  .shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px 96px;
+  }
+
+  /* Minimal Editorial Masthead */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 28px 0 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .brand-mark {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 2.05rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--crimson);
+  }
+  .brand-sub {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .mini-metrics {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .mini-metrics b { color: var(--ink); font-weight: 500; }
+
+  /* Liquid Glass Sliding Segmented Control */
+  .glass-seg {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    box-shadow: var(--glass-shadow);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .glass-seg::-webkit-scrollbar { display: none; }
+  .glass-thumb {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    height: calc(100% - 10px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.74) 100%);
+    box-shadow: 0 4px 16px rgba(18, 16, 14, 0.09), inset 0 1px 1px #ffffff;
+    transition: transform 0.42s cubic-bezier(0.22, 1.16, 0.36, 1), width 0.42s cubic-bezier(0.22, 1.16, 0.36, 1), opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+  }
+  .glass-seg button {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    color: #5e5a53;
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+  .glass-seg button:hover { color: var(--ink); }
+  .glass-seg button.active { color: var(--ink); font-weight: 600; }
+
+  .glass-seg.primary {
+    margin: 6px 0 36px;
+  }
+  .glass-seg.primary button {
+    padding: 10px 22px;
+    font-size: 0.88rem;
+  }
+  .glass-seg.compact {
+    padding: 4px;
+  }
+  .glass-seg.compact .glass-thumb {
+    top: 4px;
+    height: calc(100% - 8px);
+  }
+  .glass-seg.compact button {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+
+  /* Typographic Section Header */
+  .view-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 8px;
+  }
+  .display-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .display-sub {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+    max-width: 600px;
+  }
+
+  /* Sleek Floating Liquid Glass Control Dock */
+  .control-dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 14px;
+    margin: 20px 0 28px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    box-shadow: var(--glass-shadow);
+  }
+  .dock-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dock-audio {
+    height: 36px;
+    min-width: 240px;
+    flex: 1;
+    max-width: 440px;
+    border-radius: 999px;
+  }
+
+  /* Minimal Pill Buttons */
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 10px rgba(20, 18, 15, 0.05);
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { background: #ffffff; transform: translateY(-1px); }
+  .pill-btn.solid { background: var(--ink); color: #ffffff; box-shadow: 0 6px 18px rgba(20, 18, 15, 0.14); }
+  .pill-btn.solid:hover { background: var(--crimson); }
+  .pill-btn.crimson { background: var(--crimson); color: #ffffff; }
+  .pill-btn.crimson:hover { background: #7f171a; }
+  .pill-btn.ok { background: var(--sage); color: #ffffff; }
+  .pill-btn.ghost { background: transparent; box-shadow: none; color: var(--muted); padding: 8px 12px; }
+  .pill-btn.ghost:hover { background: rgba(20, 18, 15, 0.05); color: var(--ink); transform: none; }
+  .rec-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #ffffff;
+    display: inline-block; animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  .stt-pill {
+    margin: -14px 0 24px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(18px);
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    color: var(--ink-2);
+  }
+
+  /* Alphabet & Phrase Cards — Depth Without Borders */
+  .alpha-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 14px;
+  }
+  .alpha-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: none;
+    border-radius: 18px;
+    padding: 20px 20px 18px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 20px rgba(20, 18, 15, 0.035);
+    transition: background 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .alpha-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 #ffffff, 0 14px 32px rgba(20, 18, 15, 0.075);
+  }
+  .alpha-card:active { transform: scale(0.985); }
+  .alpha-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .alpha-top:hover .alpha-letter { color: var(--crimson); }
+  .alpha-letter {
+    font-family: var(--serif);
+    font-size: 2.35rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .alpha-ipa {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .alpha-word {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .alpha-zh {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .alpha-tip {
+    font-size: 0.74rem;
+    color: var(--crimson);
+    margin-top: 10px;
+    line-height: 1.45;
+    opacity: 0.88;
+  }
+
+  /* Phonetics Blocks */
+  .phon-list { display: flex; flex-direction: column; gap: 18px; }
+  .phon-block {
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 6px 24px rgba(20, 18, 15, 0.035);
+  }
+  .phon-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .phon-ipa {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 500;
+    color: var(--crimson);
+  }
+  .phon-spell {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .phon-cat {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .w-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .w-chip {
+    background: rgba(255, 255, 255, 0.82);
+    border: none;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(20, 18, 15, 0.04);
+    transition: background 0.16s, color 0.16s, transform 0.16s;
+  }
+  .w-chip:hover { background: var(--ink); color: #ffffff; transform: translateY(-1px); }
+  .w-chip.short { background: rgba(20, 18, 15, 0.05); }
+  .w-chip.short:hover { background: var(--crimson); color: #ffffff; }
+  .phon-rule {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* Dialogues & A1 Passages — Editorial Script Flow */
+  .script-list { display: flex; flex-direction: column; gap: 10px; }
+  .line-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 18px 24px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 4px 18px rgba(20, 18, 15, 0.03);
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .line-row.alt { background: rgba(248, 239, 238, 0.68); }
+  .line-row:hover { background: #ffffff; transform: translateX(3px); }
+  .line-row.speaking { background: #ffffff; box-shadow: inset 0 0 0 1.5px rgba(157, 29, 32, 0.28), 0 10px 28px rgba(157, 29, 32, 0.08); }
+  .sp-tag {
+    min-width: 52px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .line-row.alt .sp-tag { color: var(--crimson); }
+  .line-de {
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    font-weight: 500;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .line-zh {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .inton-arrow {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  .inton-arrow.up { color: var(--crimson); }
+  .de-masked {
+    background: rgba(20, 18, 15, 0.12);
+    color: transparent;
+    border-radius: 6px;
+    padding: 0 6px;
+    user-select: none;
+    transition: all 0.18s ease;
+  }
+  .de-masked:hover, .de-masked.shown { background: transparent; color: var(--ink); }
+
+  .section-kicker {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin: 34px 0 14px;
+  }
+
+  /* Quiz */
+  .quiz-wrap { max-width: 780px; }
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .quiz-q {
+    font-family: var(--display);
+    font-size: clamp(1.28rem, 2.4vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.48;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0 0 26px;
+  }
+  .opt-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .opt-btn {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    text-align: left;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 22px;
+    font-family: var(--sans);
+    font-size: 0.96rem;
+    color: var(--ink);
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 16px rgba(20, 18, 15, 0.03);
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .opt-btn:hover:not(:disabled) { background: #ffffff; transform: translateX(3px); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-key { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+  .opt-btn.ok { background: rgba(22, 101, 52, 0.12); color: #14532d; font-weight: 600; }
+  .opt-btn.ok .opt-key { color: #14532d; }
+  .opt-btn.bad { background: rgba(157, 29, 32, 0.1); color: var(--crimson); }
+  .opt-btn.bad .opt-key { color: var(--crimson); }
+  .fb-card {
+    border-radius: 16px;
+    padding: 18px 22px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+  }
+  .fb-card.ok { background: rgba(22, 101, 52, 0.08); color: #14532d; }
+  .fb-card.bad { background: rgba(157, 29, 32, 0.07); color: #7f171a; }
+
+  /* Kultur & Compact Reference — Editorial Bento */
+  .sheet-grid { display: flex; flex-direction: column; gap: 44px; }
+  .sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .sheet-block h2 {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .sheet-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sheet-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 28px rgba(20, 18, 15, 0.04);
+    font-size: 0.92rem;
+    line-height: 1.78;
+    color: var(--ink-2);
+  }
+  .dachl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .dachl-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 22px 22px 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 22px rgba(20, 18, 15, 0.038);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dachl-code {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--crimson);
+    font-weight: 500;
+  }
+  .dachl-name {
+    font-family: var(--display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .dachl-de {
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: -4px;
+  }
+  .dachl-meta {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    padding-top: 4px;
+  }
+  .dachl-desc {
+    font-size: 0.82rem;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+  .bento-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .bento-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .k-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 24px rgba(20, 18, 15, 0.038);
+  }
+  .k-card-title {
+    font-family: var(--display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .k-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k-list li {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .k-list strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .de-term {
+    font-family: var(--serif);
+    font-size: 1.02em;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 0 2px;
+  }
+  .ipa-inline {
+    font-family: var(--mono);
+    font-size: 0.82em;
+    color: var(--crimson);
+    padding: 0 2px;
+  }
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--crimson);
+  }
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .rule-item {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 16px rgba(20, 18, 15, 0.03);
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .rule-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--crimson);
+  }
+  .rule-body {
+    font-size: 0.88rem;
+    line-height: 1.66;
+    color: var(--ink-2);
+  }
+  .rule-body strong { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .dachl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .shell { padding: 0 16px 72px; }
+    .masthead { padding: 18px 0 14px; }
+    .brand-sub { display: none; }
+    .mini-metrics { display: none; }
+    .glass-seg.primary { margin: 4px 0 24px; }
+    .glass-seg.primary button { padding: 8px 14px; font-size: 0.82rem; }
+    .alpha-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .alpha-card { padding: 15px 14px; }
+    .alpha-letter { font-size: 1.9rem; }
+    .line-row { gap: 12px; padding: 14px 16px; }
+    .line-de { font-size: 1.12rem; }
+    .dachl-grid, .bento-2, .rule-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="dof-bg" aria-hidden="true">
+  <div class="dof-orb a"></div>
+  <div class="dof-orb b"></div>
+  <div class="dof-orb c"></div>
+</div>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark">Deutsch</span>
+      <span class="brand-sub">Studio 21 · 新编大学德语</span>
+    </div>
+    <div class="top-right">
+      <div class="mini-metrics">
+        <span>对话 <b id="st-dlg">0/6</b></span>
+        <span>短文 <b id="st-a1">0/4</b></span>
+        <span>堂测 <b id="st-quiz">0/45</b></span>
+      </div>
+      <div class="glass-seg compact" id="rate-seg" role="group" aria-label="语速">
+        <div class="glass-thumb"></div>
+        <button data-rate="0.75">0.75x</button>
+        <button data-rate="0.85">0.85x</button>
+        <button data-rate="1.0" class="active">1.0x</button>
+        <button data-rate="1.15">1.15x</button>
+      </div>
+      <span id="fr-sync-slot"></span>
+    </div>
+  </header>
+
+  <nav class="glass-seg primary" id="main-nav" aria-label="学习模块">
+    <div class="glass-thumb"></div>
+    <button class="mode-tab active" data-mode="phonetics">语音</button>
+    <button class="mode-tab" data-mode="dialogues">对话</button>
+    <button class="mode-tab" data-mode="a1">A1 短文</button>
+    <button class="mode-tab" data-mode="quiz">堂测</button>
+    <button class="mode-tab" data-mode="cheatsheet">文化与速查</button>
+  </nav>
+
+  <main id="app"></main>
+</div>
+
+<script>
+const IS_ONLINE = true;
+const AUDIO_MAP = {"words": {"Achtung": "w_be0d3bb5a0.mp3", "Akku": "w_c4b8925312.mp3", "Angst": "w_6a55adb57a.mp3", "Apfel": "w_0fb08c59ce.mp3", "Aspekt": "w_b052faed4f.mp3", "Auto": "w_06b9281e39.mp3", "Bach": "w_62bacb5955.mp3", "Bahn": "w_05b2773f8b.mp3", "Ball": "w_353df421c4.mp3", "Banane": "w_f6ae02c12e.mp3", "Bayern": "w_51150b7b63.mp3", "Bett": "w_ff3b8b8812.mp3", "Beyer": "w_ae72ecd5f6.mp3", "Bier": "w_4fbc0d410a.mp3", "Bild": "w_0da3b78d95.mp3", "Bitte": "w_3bfce8bceb.mp3", "Bluse": "w_763497fa13.mp3", "Bohne": "w_a86c7fb499.mp3", "Bonn": "w_03b16e0a78.mp3", "Boot": "w_d070b5d055.mp3", "Brot": "w_f1ed22fa28.mp3", "Buch": "w_57d0e82d09.mp3", "Burg": "w_728dcab4e2.mp3", "Bus": "w_6e4b38bfd5.mp3", "Butter": "w_e5961b0baa.mp3", "Bär": "w_b56afb9f83.mp3", "Bäume": "w_694023996e.mp3", "Bühne": "w_4810f7dcc3.mp3", "Café": "w_4655bd14ee.mp3", "Celsius": "w_1ef292971c.mp3", "Chance": "w_7fcbebe44a.mp3", "Charakter": "w_f72ceb8ec2.mp3", "Chef": "w_8fd82b8864.mp3", "Chinese": "w_3b261136e3.mp3", "Chinesisch": "w_e59f4e257f.mp3", "Chor": "w_658e7e8e73.mp3", "Clown": "w_2e3b398e2f.mp3", "Datum": "w_9ba51734ce.mp3", "Daumen": "w_7516736deb.mp3", "Decke": "w_459d9e7cfc.mp3", "Deutschland": "w_3c2f8b8c8c.mp3", "Diskussion": "w_204a415b6d.mp3", "Ebbe": "w_3e7c1ed176.mp3", "Ecke": "w_55c940fb7e.mp3", "Ei": "w_4d9753e2cb.mp3", "Eis": "w_d611d79567.mp3", "Elefant": "w_e2fa25d0af.mp3", "Englisch": "w_319be822a8.mp3", "Eule": "w_d21ec2b876.mp3", "Familie": "w_8a5a0eae25.mp3", "Fax": "w_9810aa2b9f.mp3", "Fenster": "w_cb39bedc12.mp3", "Fernseher": "w_e86c4db6eb.mp3", "Fieber": "w_bd65a17170.mp3", "Flagge": "w_d85902882f.mp3", "Flöhe": "w_068ff5829f.mp3", "Foto": "w_a5163fe21f.mp3", "Frosch": "w_62f6ffb5fd.mp3", "Fuchs": "w_22d4ab56a7.mp3", "Fuß": "w_ad0fdfceaa.mp3", "Fußball": "w_2c332c6d2c.mp3", "Garten": "w_d9ffbeefd5.mp3", "Gast": "w_0aa7015fbe.mp3", "Geld": "w_806492a0ee.mp3", "Glück": "w_050e23bbc3.mp3", "Großeltern": "w_d316d6edfb.mp3", "Gurke": "w_e71e66cd73.mp3", "Gymnasium": "w_9598473e99.mp3", "Hahn": "w_2bc7d70238.mp3", "Haus": "w_ebacf61946.mp3", "Haut": "w_4581324233.mp3", "Haydn": "w_4179f18a1f.mp3", "Heft": "w_be69c2d962.mp3", "Hof": "w_562484b32f.mp3", "Hose": "w_8c6240a97f.mp3", "Huhn": "w_a06f68b764.mp3", "Hund": "w_477c76e602.mp3", "Hut": "w_e460e1234c.mp3", "Hände": "w_b81c28e00f.mp3", "Höhe": "w_46f51f271c.mp3", "Idealismus": "w_93e337c8e2.mp3", "Idee": "w_710a72795c.mp3", "Ingenieur": "w_2f2c8c98a9.mp3", "Insel": "w_84a47a436d.mp3", "Japan": "w_53a577bb3b.mp3", "Job": "w_cf51066f49.mp3", "Junge": "w_c59952ad5e.mp3", "Kaffee": "w_63647051a1.mp3", "Kaiser": "w_ec0971fb90.mp3", "Kartoffel": "w_79df5b1bfe.mp3", "Katze": "w_ce6779ff36.mp3", "Keks": "w_04e7a78416.mp3", "Kino": "w_acb3a05894.mp3", "Kiste": "w_41dfc25594.mp3", "Kiwi": "w_b6ef9705b1.mp3", "Komma": "w_001df2efd6.mp3", "Korb": "w_b574bb9f62.mp3", "Kuh": "w_2f1a258dea.mp3", "Kuli": "w_24603658f6.mp3", "Kunde": "w_7c56a31c25.mp3", "Kunst": "w_25fd40aa38.mp3", "Käse": "w_889f9fcced.mp3", "Käufer": "w_811edf78bc.mp3", "Köln": "w_2fc01bde30.mp3", "Lampe": "w_8b12b040bb.mp3", "Lektion": "w_b20906d982.mp3", "Lesung": "w_42faf588aa.mp3", "Liebe": "w_3ddc8df04d.mp3", "Lied": "w_5ce452360a.mp3", "Lippe": "w_78e1f3c10b.mp3", "Lob": "w_06fd343465.mp3", "Loch": "w_08d8268dba.mp3", "Läden": "w_4300d77789.mp3", "Länder": "w_462fb098c2.mp3", "Löffel": "w_7b4ea4a44e.mp3", "Löhne": "w_2c28c6b29f.mp3", "Löwe": "w_ccba92c6f7.mp3", "Maat": "w_f1bb920632.mp3", "Mai": "w_9fd8e50c16.mp3", "Main": "w_a02c83a7db.mp3", "Mais": "w_a173cbda4e.mp3", "Mann": "w_598df6ec11.mp3", "Mappe": "w_5684de966d.mp3", "Meer": "w_c609bd26de.mp3", "Mehl": "w_01f9b49cda.mp3", "Mercedes": "w_c57be7f519.mp3", "Meter": "w_17c9c40b9d.mp3", "Meyer": "w_246d155780.mp3", "Milch": "w_e4dcf6f1dc.mp3", "Moos": "w_34e34331d3.mp3", "Morgen": "w_6afd1b6e04.mp3", "Mund": "w_3dff54c521.mp3", "Muskel": "w_1d77d77e29.mp3", "Mutter": "w_d9eece7f90.mp3", "Mythos": "w_192f74b44f.mp3", "Männer": "w_6fa3c3944c.mp3", "Mäuse": "w_9e904c8391.mp3", "Mühe": "w_b3bdec650c.mp3", "Müller": "w_e35bc0a78f.mp3", "München": "w_d0a6343a08.mp3", "Nacht": "w_c96c18104b.mp3", "Name": "w_49ee308734.mp3", "Nase": "w_bb63f86673.mp3", "Null": "w_bbb93ef26e.mp3", "Nuss": "w_53c2e45736.mp3", "Nähe": "w_8de9aefb06.mp3", "Ohr": "w_b6376609e6.mp3", "Papier": "w_c1350d83c5.mp3", "Paprika": "w_a66060f662.mp3", "Pause": "w_105b296a83.mp3", "Pflicht": "w_3372a357f1.mp3", "Pfund": "w_d8ac36bbc6.mp3", "Photo": "w_c03d53b70f.mp3", "Physik": "w_0586f758b9.mp3", "Platz": "w_f235a45aea.mp3", "Prozent": "w_4cf4e86146.mp3", "Pudding": "w_06f6313dea.mp3", "Qual": "w_2845adeb41.mp3", "Qualm": "w_0b644bc1d7.mp3", "Quelle": "w_d3402ec65a.mp3", "Radio": "w_1f32d2c1b4.mp3", "Regen": "w_76b89bb870.mp3", "Reise": "w_e976e41f65.mp3", "Respekt": "w_cbb26c6028.mp3", "Rhein": "w_144a4b5a4f.mp3", "Rhythmus": "w_0f0b9f0eb4.mp3", "Rose": "w_0df4dccc4a.mp3", "Ruhr": "w_88e85b8725.mp3", "Rätsel": "w_e68d576de8.mp3", "Saal": "w_a836db8f46.mp3", "Schmidt": "w_2814b913a1.mp3", "Schrank": "w_77e3b02fdd.mp3", "Schulter": "w_ec2c288511.mp3", "See": "w_4ff2e716a7.mp3", "Sie": "w_f17c5d28da.mp3", "Sitz": "w_0127d29ba9.mp3", "Skandal": "w_ef11bf8f44.mp3", "Sofa": "w_528f274c30.mp3", "Sohn": "w_15ac7bcb88.mp3", "Sommer": "w_fdbc4c9cbd.mp3", "Soße": "w_08aaf59424.mp3", "Speise": "w_0b3a3085c2.mp3", "Spezialitäten": "w_e075b0b267.mp3", "Sport": "w_96faa3e6c4.mp3", "Sprache": "w_ff940ad774.mp3", "Staat": "w_6c22d09777.mp3", "Stadt": "w_c05fc5cd8b.mp3", "Stau": "w_c346239992.mp3", "Stift": "w_f790f4dd18.mp3", "Strand": "w_3c027078bb.mp3", "Straße": "w_a763ca073c.mp3", "Stress": "w_43e350618e.mp3", "Stuhl": "w_aac08e4729.mp3", "Stundenplan": "w_d8ca1a894f.mp3", "Symbol": "w_02c86eb279.mp3", "Synonym": "w_f562fc3fdd.mp3", "System": "w_a45da96d0b.mp3", "Söhne": "w_53bb4c9c1c.mp3", "Süddeutschland": "w_7d4d75ba06.mp3", "Tag": "w_c101058e7e.mp3", "Tage": "w_ea511d0f34.mp3", "Tat": "w_25700d08d5.mp3", "Tee": "w_fd82477a37.mp3", "Test": "w_0cbc6611f5.mp3", "Text": "w_9dffbf69ff.mp3", "Theater": "w_7761a3b084.mp3", "Thomas": "w_2042101ac1.mp3", "Thüringen": "w_eec0c902e9.mp3", "Typ": "w_c2ea843313.mp3", "Tür": "w_2f9cab2211.mp3", "Uhr": "w_af6028b743.mp3", "Uni": "w_232f1e5bc4.mp3", "Vase": "w_539845ce4b.mp3", "Vater": "w_dcb504d58f.mp3", "Version": "w_34b6cd7517.mp3", "Verspätung": "w_2cdd366ea7.mp3", "Vieh": "w_2d45268448.mp3", "Visum": "w_50ae9a0142.mp3", "Vokale": "w_aa90198c9d.mp3", "Väter": "w_5ce1f01226.mp3", "Waage": "w_ebaae59927.mp3", "Wahl": "w_527258f117.mp3", "Wasser": "w_b78b6d814b.mp3", "Weg": "w_3e0b06b238.mp3", "Wein": "w_eb43b1b003.mp3", "Weißwurst": "w_a6bdfd5097.mp3", "Wetter": "w_8328b1967c.mp3", "Wien": "w_1b388e3352.mp3", "Woche": "w_14098f9512.mp3", "Wohnung": "w_7d9fce41fb.mp3", "Xylophon": "w_476f115a5a.mp3", "Yoga": "w_8be1c94fdc.mp3", "Yucca": "w_b760da6ae7.mp3", "Zahl": "w_e9716bc6a1.mp3", "Zeit": "w_71827185ce.mp3", "Zeitung": "w_6882a8e8d0.mp3", "Zelt": "w_288d8e1e6e.mp3", "Zoo": "w_bfa888a354.mp3", "Zug": "w_98af5d5ef3.mp3", "Zähne": "w_757ef92475.mp3", "abends": "w_9dac991a74.mp3", "auf": "w_25f088fd21.mp3", "bekommen": "w_31e6683dbc.mp3", "bereits": "w_33fc652f4b.mp3", "chaotisch": "w_9a1a9f6bf2.mp3", "circa": "w_7880ddbd6e.mp3", "da": "w_5ca2aa845c.mp3", "danken": "w_f35f38bb29.mp3", "den": "w_32ce9c04a9.mp3", "dick": "w_7f55a0ed8b.mp3", "doof": "w_99f99ec6ba.mp3", "dreihundert": "w_8f9ef8a25d.mp3", "du": "w_13a014cb9d.mp3", "dumm": "w_180d267b47.mp3", "dünn": "w_0b91e2a209.mp3", "elf": "w_aab4b125bc.mp3", "essen": "w_c0ea1b785c.mp3", "fast": "w_31d4541b8e.mp3", "fehlen": "w_6a8f1483ae.mp3", "fleißig": "w_d4a9df140d.mp3", "fliegen": "w_0750ec461d.mp3", "frei": "w_ea34c1fcf0.mp3", "frühstücke": "w_d4655148d8.mp3", "fühlen": "w_964e86d3ba.mp3", "fünf": "w_1ecfdb8036.mp3", "gefallen": "w_fcc95d9e6b.mp3", "gehen": "w_fbd50dafc7.mp3", "gelb": "w_5948e63389.mp3", "genießen": "w_b862e03651.mp3", "glücklich": "w_3bca104616.mp3", "grün": "w_7b934a60dd.mp3", "gut": "w_bd4ca3a838.mp3", "helfen": "w_7ac86c2302.mp3", "heute": "w_0a3ada41c8.mp3", "hätte": "w_97d05358d7.mp3", "häufen": "w_5a748e5e7e.mp3", "ihm": "w_75a0b9b40f.mp3", "ihn": "w_d0d77aa7f1.mp3", "ihnen": "w_8e896a2829.mp3", "ihr": "w_da6ac101b0.mp3", "informativ": "w_66b8c11bcd.mp3", "ist": "w_e5a93371cf.mp3", "ja": "w_a78c5bf69b.mp3", "jeder": "w_08a5319608.mp3", "jetzt": "w_8176b5e1e0.mp3", "kam": "w_d968a18370.mp3", "kaufen": "w_8f0fb93114.mp3", "kindisch": "w_a0d73c13d9.mp3", "kommen": "w_9c0d47bf8d.mp3", "korrigieren": "w_d0af718a0a.mp3", "können": "w_f6080be0cb.mp3", "kühl": "w_e9e7967ef3.mp3", "leicht": "w_2a72ddfcd5.mp3", "lieb": "w_96856e2d39.mp3", "mahnen": "w_ef7ae98e45.mp3", "mein": "w_829692afa1.mp3", "mir": "w_bc2e8b2ac9.mp3", "mähen": "w_dbd64a5ddc.mp3", "mögen": "w_d3002347a5.mp3", "müde": "w_ff9dfd03a4.mp3", "nah": "w_b476dd1f2e.mp3", "neu": "w_83e71d83b2.mp3", "neun": "w_13a91a925e.mp3", "neunzehn": "w_917ff4610e.mp3", "nichts": "w_2ed0ab8500.mp3", "nirgends": "w_816a4b4fa6.mp3", "oft": "w_53e8e820ac.mp3", "rauchen": "w_75ffa6903d.mp3", "reden": "w_b219ee9b57.mp3", "rutschen": "w_7c435c0f87.mp3", "sagen": "w_facde3dbe1.mp3", "schön": "w_088c4e6cb8.mp3", "sechs": "w_60dbf8b16f.mp3", "sein": "w_af1f8d9839.mp3", "sie": "w_16b3a716ae.mp3", "singen": "w_a97ca3ac0f.mp3", "spreche": "w_6953d4bbfb.mp3", "sprechen": "w_a34d904bee.mp3", "stehen": "w_a4a824d495.mp3", "südlich": "w_135c2a07b9.mp3", "süß": "w_3c3ba10408.mp3", "tanzen": "w_de66d11814.mp3", "toll": "w_019e1935b1.mp3", "typisch": "w_e5efca93e7.mp3", "verwandt": "w_95a5845205.mp3", "vielfältig": "w_08b898da39.mp3", "waschen": "w_97b7abcbeb.mp3", "wecken": "w_22fd31723b.mp3", "weh": "w_0f9c0c4691.mp3", "weiblich": "w_91bc98ea3c.mp3", "weiß": "w_f849bf52fc.mp3", "wen": "w_a95a0b3918.mp3", "wenig": "w_f426572db0.mp3", "wichtig": "w_08861b033f.mp3", "wild": "w_48fa4c3804.mp3", "wo": "w_e0a0862398.mp3", "wohnen": "w_28229c8ea4.mp3", "zeigen": "w_48c91bc8e6.mp3", "ziehen": "w_5b83afc828.mp3", "ziemlich": "w_c196e904e4.mp3", "Ägypten": "w_ff49db8917.mp3", "Öl": "w_5d4727a258.mp3", "Österreich": "w_b472f58684.mp3", "Übung": "w_2ea44e645c.mp3", "öffnen": "w_871dc12a4a.mp3", "über": "w_860828352d.mp3", "Nation": "w_7a71eba5ca.mp3", "Zimmer": "w_4c5116cea5.mp3", "fährt": "w_c5a486e4ea.mp3", "Stimmt so": "w_ae7518a931.mp3", "Viertel vor sieben": "w_996b794a8e.mp3", "halb eins": "w_ccc2acda83.mp3", "stehe ... auf": "w_dfeb477eb6.mp3"}, "letters": {"A": "l_7fc56270e7.mp3", "B": "l_9d5ed678fe.mp3", "C": "l_0d61f8370c.mp3", "D": "l_f623e75af3.mp3", "E": "l_3a3ea00cfc.mp3", "F": "l_8006189430.mp3", "J": "l_ff44570aca.mp3", "K": "l_a5f3c6a11b.mp3", "L": "l_d20caec3b4.mp3", "M": "l_69691c7bdc.mp3", "N": "l_8d9c307cb7.mp3", "O": "l_f186217753.mp3", "P": "l_44c29edb10.mp3", "Q": "l_f09564c9ca.mp3", "R": "l_e1e1d3d405.mp3", "S": "l_5dbc98dcc9.mp3", "T": "l_b9ece18c95.mp3", "U": "l_4c614360da.mp3", "V": "l_5206560a30.mp3", "W": "l_61e9c06ea9.mp3", "X": "l_02129bb861.mp3", "Y": "l_57cec4137b.mp3", "Z": "l_21c2e59531.mp3", "Ä": "l_b66491b030.mp3", "Ö": "l_b3426522c7.mp3", "Ü": "l_68b88d4a74.mp3", "G": "l_dfcf28d073.mp3", "H": "l_c1d9f50f86.mp3", "I": "l_dd7536794b.mp3", "ß": "l_e11ce22edb.mp3"}};
+const ALPHABET = [{"l": "A a", "ipa": "[a:]", "w": "Apfel", "zh": "苹果", "tip": "长音 [a:]，口腔自然张大"}, {"l": "B b", "ipa": "[be:]", "w": "Banane", "zh": "香蕉", "tip": "词尾清化读 [p]（如 gelb, lieb）"}, {"l": "C c", "ipa": "[tse:]", "w": "Chinese", "zh": "中国人", "tip": "在 e/i/ä/ö 前读 [ts]；a/o/u 前读 [k]；ch 另有规则"}, {"l": "D d", "ipa": "[de:]", "w": "Daumen", "zh": "大拇指", "tip": "词尾清化读 [t]（如 Hund, wild）"}, {"l": "E e", "ipa": "[e:]", "w": "Elefant", "zh": "大象", "tip": "长音嘴角微拉紧，非重读词尾 -e 读轻元音 [ə]"}, {"l": "F f", "ipa": "[ɛf]", "w": "Frosch", "zh": "青蛙", "tip": "上齿轻咬下唇发清擦音"}, {"l": "G g", "ipa": "[ge:]", "w": "Gurke", "zh": "黄瓜", "tip": "词尾清化读 [k]（Tag）；词尾 -ig 读 [ɪç]（wichtig）"}, {"l": "H h", "ipa": "[ha:]", "w": "Hut", "zh": "帽子", "tip": "词首读 [h]；元音后不发音且拉长前元音（gehen, Uhr）"}, {"l": "I i", "ipa": "[i:]", "w": "Insel", "zh": "岛屿", "tip": "长音扁唇紧张，短音 [ɪ] 放松"}, {"l": "J j", "ipa": "[jɔt]", "w": "Junge", "zh": "男孩", "tip": "高频易错！德语 j 读 [j]（像英语 y），不读 [dʒ]！"}, {"l": "K k", "ipa": "[ka:]", "w": "Katze", "zh": "猫", "tip": "送气清塞音"}, {"l": "L l", "ipa": "[ɛl]", "w": "Lampe", "zh": "灯", "tip": "舌尖抵上齿龈，永远发清晰 l，不发英语卷舌暗 l"}, {"l": "M m", "ipa": "[ɛm]", "w": "Muskel", "zh": "肌肉", "tip": "双唇紧闭鼻音"}, {"l": "N n", "ipa": "[ɛn]", "w": "Nacht", "zh": "夜晚", "tip": "舌尖鼻音"}, {"l": "O o", "ipa": "[o:]", "w": "Ohr", "zh": "耳朵", "tip": "长音圆唇前伸，比英语更纯正不滑动"}, {"l": "P p", "ipa": "[pe:]", "w": "Paprika", "zh": "甜椒", "tip": "双唇送气清塞音"}, {"l": "Q q", "ipa": "[ku:]", "w": "Qualm", "zh": "浓烟", "tip": "总是写作 qu，读作 [kv]（Quelle, Quatsch）"}, {"l": "R r", "ipa": "[ɛr]", "w": "Radio", "zh": "收音机", "tip": "小舌颤音/擦音；元音后词尾 -er 常弱化为 [ɐ]"}, {"l": "S s", "ipa": "[ɛs]", "w": "Sofa", "zh": "沙发", "tip": "元音前读浊音 [z]（Sofa, Sie）；词尾读清音 [s]（Haus）"}, {"l": "T t", "ipa": "[te:]", "w": "Tee", "zh": "茶", "tip": "送气清塞音"}, {"l": "U u", "ipa": "[u:]", "w": "Uhr", "zh": "钟表", "tip": "双唇圆撮前伸"}, {"l": "V v", "ipa": "[fao]", "w": "Vase", "zh": "花瓶", "tip": "大雷区！字母名读 [fao]；本族词读 [f]（Vater），外来词读 [v]（Vase）"}, {"l": "W w", "ipa": "[ve:]", "w": "Wasser", "zh": "水", "tip": "大雷区！德语 w 永远读 [v]（咬下唇），绝不读英语 w！"}, {"l": "X x", "ipa": "[ɪks]", "w": "Xylophon", "zh": "木琴", "tip": "读 [ks]（Fax, Text, Taxi）"}, {"l": "Y y", "ipa": "[ˈʏpsɪlɔn]", "w": "Yucca", "zh": "丝兰", "tip": "字母名读 Ypsilon；外来词中多读 [y:] / [ʏ]（Typ, System）"}, {"l": "Z z", "ipa": "[tsɛt]", "w": "Zelt", "zh": "帐篷", "tip": "大雷区！德语 z 永远读清音 [ts]（像汉语 c/资），绝不读英语 z！"}, {"l": "Ä ä", "ipa": "[ɛ:]", "w": "Bär", "zh": "熊", "tip": "变元音（Umlaut），嘴型如发 e 但张得更大，可转写为 ae"}, {"l": "Ö ö", "ipa": "[ø:]", "w": "Öl", "zh": "油", "tip": "口型撮圆如 o，舌位发 e（绝不读成英语 er！），可转写为 oe"}, {"l": "Ü ü", "ipa": "[y:]", "w": "Übung", "zh": "练习", "tip": "嘴唇撮圆如汉语“迂”，比汉语更紧张前伸，可转写为 ue"}, {"l": "ß", "ipa": "[ɛsˈtsɛt]", "w": "Fuß", "zh": "脚", "tip": "仅出现在长元音或复合元音后，读清音 [s]；无大写时写作 ss/SS"}];
+const VOWELS = [{"ipa": "[a:] 长", "spell": "a / ah / aa", "words": ["ja", "da", "Tat", "kam", "Bahn", "Hahn", "Wahl", "nah", "Staat", "Saal", "Maat", "Waage"], "pairIpa": "[a] 短", "pairSpell": "a（双辅音前）", "pairWords": ["Mann", "Ball", "fast", "Stadt"], "exc": "高频例外短音：an, am, ab, das, hat, man"}, {"ipa": "[i:] 长", "spell": "i / ih / ie", "words": ["mir", "Kino", "Idee", "Kiwi", "ihm", "ihnen", "ihr", "ihn", "sie", "Liebe", "fliegen", "Bier", "Vieh", "ziehen"], "pairIpa": "[ɪ] 短", "pairSpell": "i", "pairWords": ["Bitte", "ist", "Zimmer", "dick"], "exc": "高频例外短音：in, im, mit, fit, bis（注：ie 永远读长音 [i:]！）"}, {"ipa": "[o:] 长", "spell": "o / oh / oo", "words": ["wo", "Hof", "Brot", "Foto", "Bohne", "Sohn", "wohnen", "Ohr", "Zoo", "Boot", "doof", "Moos"], "pairIpa": "[ɔ] 短", "pairSpell": "o", "pairWords": ["oft", "Bonn", "kommen", "Morgen"], "exc": "高频例外短音：ob"}, {"ipa": "[u:] 长", "spell": "u / uh", "words": ["du", "gut", "Uni", "Kuli", "Kuh", "Huhn", "Uhr", "Ruhr"], "pairIpa": "[ʊ] 短", "pairSpell": "u", "pairWords": ["Hund", "Butter", "dumm", "Null"], "exc": "高频例外短音：um, Bus"}, {"ipa": "[e:] 长", "spell": "e / eh / ee", "words": ["wen", "den", "Regen", "Meter", "gehen", "Mehl", "weh", "fehlen", "Tee", "See", "Kaffee", "Meer"], "pairIpa": "[ɛ] 短", "pairSpell": "e / ä", "pairWords": ["Bett", "elf", "essen", "Heft", "Länder", "Hände", "Männer", "hätte"], "exc": "长音 [e:] 舌位高且紧；短音 [ɛ] 口腔更开"}, {"ipa": "[ɛ:] 长", "spell": "ä / äh", "words": ["Bär", "Käse", "Läden", "Väter", "Zähne", "Nähe", "fährt", "mähen"], "pairIpa": "[ə] 轻读", "pairSpell": "非重读 -e", "pairWords": ["Name", "Tage", "Woche", "Hose", "bekommen", "gefallen"], "exc": "词尾或前缀 be-/ge- 中的 e 轻短读 [ə]"}, {"ipa": "[ø:] 长", "spell": "ö / öh", "words": ["Öl", "schön", "Löwe", "mögen", "Höhe", "Söhne", "Löhne", "Flöhe"], "pairIpa": "[œ] 短", "pairSpell": "ö", "pairWords": ["können", "öffnen", "Köln", "Löffel"], "exc": "双唇始终圆撮，舌尖抵下齿"}, {"ipa": "[y:] 长", "spell": "ü / üh / y", "words": ["süß", "müde", "über", "Tür", "kühl", "fühlen", "Bühne", "Mühe", "Typ", "typisch", "Mythos", "Synonym"], "pairIpa": "[ʏ] 短", "pairSpell": "ü / y", "pairWords": ["fünf", "Glück", "dünn", "Müller", "Ägypten", "System", "Symbol"], "exc": "词尾非重读：-er [ɐ] (Maler, aber, Arbeiter, Koffer)；-en [ən] (leben, baden, haben, lernen)；-el [əl] (Tafel, Gabel, Nadel, Onkel)"}];
+const DIPHTHONGS = [{"ipa": "[aɪ]", "spell": "ei / ai / ay / ey", "words": ["Ei", "mein", "Wein", "frei", "Mai", "Main", "Mais", "Kaiser", "Bayern", "Haydn", "Meyer", "Beyer"], "rule": "大雷区！ei 读“爱”[aɪ]，千万别和 ie [i:] 搞混！（mein vs sie）"}, {"ipa": "[aʊ]", "spell": "au", "words": ["auf", "Auto", "kaufen", "Pause"], "rule": "从饱满的 [a] 迅速滑向圆唇 [ʊ]，类似汉语“奥”但更清晰"}, {"ipa": "[ɔʏ]", "spell": "eu / äu", "words": ["neu", "heute", "neun", "Eule", "Mäuse", "Käufer", "Bäume", "häufen"], "rule": "高频必考！eu 和 äu 都读 [ɔʏ]（像“欧伊”快读），Deutsch 里的 eu 就是这个音！"}];
+const CONSONANTS = [{"cat": "爆破音 & 词尾清化（必考铁律！）", "ipa": "[b] vs [p]", "spell": "b/bb → [b]；p/pp/词尾b → [p]", "words": ["Bild", "Bluse", "Bahn", "Fieber", "Ebbe", "Papier", "Lampe", "Lippe", "Mappe", "gelb", "weiblich", "Lob", "lieb"], "rule": "词尾清化：b 在音节尾/词尾必须读清音 [p]！（gelb, lieb）"}, {"cat": "爆破音 & 词尾清化（必考铁律！）", "ipa": "[d] vs [t]", "spell": "d/dd → [d]；t/tt/th/dt/词尾d → [t]", "words": ["Datum", "Decke", "Kunde", "Pudding", "tanzen", "Tee", "Bett", "Butter", "Theater", "Thomas", "Hund", "wild", "südlich", "Schmidt", "verwandt"], "rule": "th 读 [t]（不咬舌！）；d 在词尾清化读 [t]（Hund, mild）！"}, {"cat": "爆破音 & 词尾清化（必考铁律！）", "ipa": "[g] vs [k]", "spell": "g/gg → [g]；k/kk/ck/c/ch/词尾g → [k]", "words": ["Gast", "Geld", "gut", "Garten", "Flagge", "Kiste", "Korb", "kommen", "Akku", "Tag", "Burg", "Weg", "Ecke", "wecken", "Clown", "Café", "chaotisch", "Chor", "Charakter"], "rule": "g 在词尾清化读 [k]（Tag, Weg）；希腊词词首 ch 读 [k]（Chor, Charakter）"}, {"cat": "鼻音与流音", "ipa": "[m] [n] [l] [r]", "spell": "m/mm, n/nn, l/ll, r/rr/rh", "words": ["Mund", "Mutter", "Komma", "Nase", "Name", "können", "Liebe", "Lied", "Ball", "toll", "Reise", "Rose", "reden", "grün", "korrigieren", "Rhein", "Rhythmus"], "rule": "双写辅音不读两遍，只表示前面的元音要读短！"}, {"cat": "唇齿音（防英语干扰！）", "ipa": "[v] vs [f]", "spell": "w/外来v → [v]；f/ff/本族v/ph → [f]", "words": ["Wetter", "Wein", "Wohnung", "Vase", "Visum", "Vokale", "Familie", "Fernseher", "Kartoffel", "öffnen", "Vater", "informativ", "Photo", "Physik"], "rule": "超级高频坑：w 必读 [v]；Vater/viel/vier/vor 的 v 读 [f]！"}, {"cat": "s 系列（浊清区分！）", "ipa": "[z] vs [s]", "spell": "元音前s → [z]；词尾s/ss/ß → [s]", "words": ["Sommer", "Sie", "sagen", "sein", "Skandal", "Haus", "Bus", "Eis", "Nuss", "Wasser", "essen", "Soße", "genießen", "weiß"], "rule": "元音前的单 s 读浊音 [z]（Sie, sagen）；ss/ß/词尾 s 读清音 [s]"}, {"cat": "z 系列（永远读 [ts]！）", "ipa": "[ts]", "spell": "z / c(e,i) / tz / ts / ds", "words": ["Zahl", "Zeit", "Zoo", "zeigen", "Celsius", "circa", "Mercedes", "Katze", "Platz", "jetzt", "Sitz", "Rätsel", "nichts", "bereits", "abends", "nirgends"], "rule": "德语 z/tz 永远读清音 [ts]（Zeit, Katze, Platz）！"}, {"cat": "sp / st 黄金铁律", "ipa": "[ʃt] [ʃp] vs [st] [sp]", "spell": "词首/词干首 st/sp → [ʃt]/[ʃp]；词中尾 → [st]/[sp]", "words": ["Strand", "Stress", "Straße", "Stuhl", "Stau", "stehen", "Stift", "Fenster", "Test", "Kunst", "Sprache", "sprechen", "Sport", "Speise", "Verspätung", "Respekt", "Aspekt"], "rule": "口语评分第一高频坑！Straße/Stuhl/sprechen/Sport 必读卷舌 [ʃt]/[ʃp]！"}, {"cat": "sch / ch / -ig / tsch（德语灵魂！）", "ipa": "[ʃ] [ç] [x] [tʃ]", "spell": "sch→[ʃ]；ch(a,o,u,au后)→[x]；其他ch & 词尾-ig→[ç]；tsch→[tʃ]", "words": ["Schulter", "waschen", "kindisch", "Chef", "Chance", "Chinesisch", "leicht", "Milch", "wichtig", "wenig", "fleißig", "Achtung", "Bach", "Loch", "Woche", "Buch", "rauchen", "Deutschland", "rutschen"], "rule": "口诀：a/o/u/au 后 ch 读喝水音 [x]（ach-Laut），其余 ch 及词尾 -ig 读轻擦音 [ç]（ich-Laut）；但 wichtiger 变位加 er 后 g 恢复读 [g]！"}, {"cat": "h 音与复合辅音", "ipa": "[h] [j] [ŋ] [ks] [kv] [pf]", "spell": "h / j / ng / nk / x-chs / qu / pf / -tion / -sion / -ismus", "words": ["Haus", "Haut", "helfen", "mahnen", "gehen", "Japan", "jeder", "Yoga", "Job", "Englisch", "Angst", "singen", "Lesung", "Zeitung", "Schrank", "danken", "Keks", "Fax", "Text", "Fuchs", "sechs", "Qual", "Quelle", "Pfund", "Pflicht", "Nation", "Lektion", "Diskussion", "Version", "Idealismus"], "rule": "元音后 h 不发音仅延音（gehen）；chs 读 [ks]（sechs）；qu 读 [kv]；-tion 读 [tsio:n]！"}];
+const STUDIO_PHRASES = [["lange Straße", "长街"], ["rote Rosen", "红玫瑰"], ["kaputte Uhr", "坏掉的表"], ["alte Stadt", "老城"], ["zehn Bälle", "十个球"], ["fünf Schüler", "五个学生"], ["kaltes Essen", "冷食"], ["sieben Kisten", "七个箱子"], ["schöne Sonne", "美丽的太阳"], ["große Schuhe", "大鞋"], ["acht Staaten", "八个国家"], ["süße Kuchen", "甜蛋糕"], ["bitteres Bier", "苦啤酒"], ["Onkels Brot", "叔叔的面包"], ["bunte Blumen", "五彩花朵"], ["ohne Hoffnung", "没有希望"], ["grüne Bohnen", "青豆"], ["nette Leute", "友善的人们"], ["schwere Sprache", "难学的语言"], ["dickes Buch", "厚书"], ["hoher Turm", "高塔"], ["billige Kirschen", "便宜的樱桃"], ["schneller Zug", "快车"], ["kleine Kirche", "小教堂"], ["graue Maus", "灰老鼠"], ["langsame Bahn", "慢火车"], ["zwölf Söhne", "十二个儿子"], ["sechzig Meter", "六十米"], ["hässlicher Mann", "丑男人"], ["kurze Hose", "短裤"], ["weiße Mäuse", "白老鼠"], ["mein Freund", "我的朋友"]];
+const DIALOGUES = [{"id": "dlg_u1", "unit": "Einheit 1", "title": "问候、寒暄与告别（Begrüßen und sich verabschieden）", "bookRef": "《新编大学德语》Unit 1 Intentionen (p.30-31)", "focus": "区分正式尊称 Sie（Wie geht es Ihnen? / Auf Wiedersehen!）与朋友昵称 du（Wie geht's? / Tschüs!），练准 ö/ü/ch/ei/eu！", "lines": [{"sp": "A", "de": "Guten Morgen, Frau Schulz! Wie geht es Ihnen?", "zh": "早上好，舒尔茨女士！您好吗？"}, {"sp": "B", "de": "Guten Morgen, Herr Schmidt! Danke, gut. Und Ihnen?", "zh": "早上好，施密特先生！谢谢，很好。您呢？"}, {"sp": "A", "de": "Auch gut, danke. Tschüs, bis morgen!", "zh": "我也很好，谢谢。再见，明天见！"}, {"sp": "B", "de": "Auf Wiedersehen! Bis dann!", "zh": "再见！回头见！"}, {"sp": "A", "de": "Hallo, Leon! Wie geht's dir?", "zh": "你好，莱昂！你最近怎么样？"}, {"sp": "B", "de": "Es geht. Und dir?", "zh": "还行吧。你呢？"}, {"sp": "A", "de": "Mir geht es sehr gut! Also tschüs, bis gleich!", "zh": "我非常好！那先拜拜，一会儿见！"}, {"sp": "B", "de": "Ciao! Bis bald!", "zh": "拜拜！待会儿见！"}]}, {"id": "dlg_u2a", "unit": "Einheit 2", "title": "德语课上相识与拼写姓名（Im Deutschunterricht）", "bookRef": "《新编大学德语》Unit 2 Text A & Intentionen (p.38, p.46)", "focus": "练熟字母拼读（buchstabieren）、自我介绍四句模板（Ich heiße / komme aus / studiere / wohne）、eu [ɔʏ] 和 z [ts]！", "lines": [{"sp": "Lehrerin", "de": "Guten Tag! Ich heiße Karin Beckmann. Ich bin Ihre Deutschlehrerin. Wie ist Ihr Name bitte?", "zh": "您好！我叫卡琳·贝克曼，是您的德语老师。请问您叫什么名字？"}, {"sp": "Student", "de": "Guten Tag, Frau Beckmann! Mein Name ist Wang Hongliang.", "zh": "您好，贝克曼女士！我叫王宏亮。"}, {"sp": "Lehrerin", "de": "Wie bitte? Sie sprechen zu schnell. Sprechen Sie bitte laut und langsam!", "zh": "您说什么？您说得太快了。请大声、慢一点说！"}, {"sp": "Student", "de": "Entschuldigung! Hongliang ist mein Vorname, und Wang ist mein Familienname.", "zh": "抱歉！宏亮是我的名，王是我的姓。"}, {"sp": "Lehrerin", "de": "Oh, entschuldigen Sie, Herr Wang! Wie buchstabiert man Wang?", "zh": "哦，不好意思，王先生！Wang 怎么拼写？"}, {"sp": "Student", "de": "W-A-N-G. Ich komme aus China, aus Xi'an, und ich lerne hier Deutsch.", "zh": "W-A-N-G。我来自中国西安，在这里学德语。"}, {"sp": "Lehrerin", "de": "Schön! Jetzt öffnen Sie bitte die Bücher auf Seite vier. Wir lesen zuerst den Text und machen dann Übungen.", "zh": "很好！现在请打开书翻到第 4 页。我们先读课文，然后做练习。"}]}, {"id": "dlg_u2b", "unit": "Einheit 2", "title": "在大学食堂交新朋友（In der Mensa）", "bookRef": "《新编大学德语》Unit 2 Text B (p.38-39)", "focus": "高频校园实用句：Ist der Platz hier frei? / Was studierst du? / Informatik / Elektrotechnik / Studentenwohnheim / Freut mich!", "lines": [{"sp": "Brigitte", "de": "Hallo, ist der Platz hier frei?", "zh": "你好，这里有人坐吗？"}, {"sp": "Wang", "de": "Ja, bitte.", "zh": "没有，请坐。"}, {"sp": "Brigitte", "de": "Danke. Seid ihr aus Japan?", "zh": "谢谢。你们来自日本吗？"}, {"sp": "Wang", "de": "Nein, wir kommen aus China, aus Beijing.", "zh": "不，我们来自中国北京。"}, {"sp": "Brigitte", "de": "Was macht ihr hier in Deutschland?", "zh": "你们在德国做什么呢？"}, {"sp": "Wang", "de": "Ich lerne zuerst Deutsch und dann studiere ich Informatik. Und was studierst du denn?", "zh": "我先学德语，之后读计算机科学。那你学什么专业呢？"}, {"sp": "Brigitte", "de": "Ich studiere Elektrotechnik. Wo wohnt ihr denn?", "zh": "我学电子工程。你们住在哪里呢？"}, {"sp": "Wang", "de": "Im Studentenwohnheim, in Haus drei. Übrigens, ich heiße Wang Hongliang.", "zh": "在学生宿舍 3 号楼。顺便说一下，我叫王宏亮。"}, {"sp": "Brigitte", "de": "Freut mich! Ich heiße Brigitte.", "zh": "很高兴认识你！我叫布里吉特。"}]}, {"id": "dlg_u3", "unit": "Einheit 3", "title": "大学生活与时间表达（Lernen, lernen, immer lernen）", "bookRef": "《新编大学德语》Unit 3 Text & Intentionen (p.60-61, p.67)", "focus": "核心考点：德语钟点读法（Viertel nach sechs = 6:15，halb zwölf = 11:30，Viertel vor zwölf = 11:45，fünf vor elf = 10:55）与谚语 Morgenstunde hat Gold im Munde！", "lines": [{"sp": "Petra", "de": "Hallo, wie geht's? Was machst du denn hier?", "zh": "你好，怎么样？你在这里做什么呢？"}, {"sp": "Wang", "de": "Danke, gut! Ich habe Deutschunterricht. Jetzt machen wir gerade Pause.", "zh": "谢谢，很好！我在上德语课，现在刚好课间休息。"}, {"sp": "Petra", "de": "Von wann bis wann hast du täglich Unterricht?", "zh": "你每天几点到几点上课？"}, {"sp": "Wang", "de": "Immer am Vormittag, von acht Uhr bis Viertel vor zwölf.", "zh": "总是在上午，从 8 点到 11 点 45 分。"}, {"sp": "Petra", "de": "Schon um acht Uhr? Wann stehst du denn auf?", "zh": "8 点就开始？那你几点起床啊？"}, {"sp": "Wang", "de": "Um Viertel nach sechs. Dann treibe ich Sport und frühstücke gut. Wohin fährst du jetzt?", "zh": "6 点 15 分。然后我做运动、好好吃早饭。你现在去哪儿？"}, {"sp": "Petra", "de": "Ich besuche eine Vorlesung um halb zwölf. Sag mal, hast du heute Abend Zeit? Thomas gibt eine Party.", "zh": "我 11 点半有一节大课。对了，你今晚有空吗？托马斯要办派对。"}, {"sp": "Wang", "de": "Tut mir Leid, ich habe leider keine Zeit. Am Donnerstag schreiben wir eine Prüfung. Oh, schon fünf vor elf! Der Unterricht beginnt!", "zh": "抱歉，我实在没空。周四我们要考试。哦，已经 10 点 55 了！要上课了！"}]}, {"id": "dlg_u4", "unit": "Einheit 4", "title": "家庭成员、生日邀请与婉拒（Meine Oma hat Geburtstag）", "bookRef": "《新编大学德语》Unit 4 Text Dialog 1 & 2 & Intentionen (p.80-81, p.89)", "focus": "家庭称谓（Oma, Eltern, Onkel, Tante, Geschwister）、提议与婉拒句型（Ich schlage vor... / Tut mir Leid...）及反问句答法 Doch！", "lines": [{"sp": "Luis", "de": "Anna, was ist denn das? Oh, ein Familienfoto! Das Foto ist sehr schön.", "zh": "安娜，那是什么？哦，一张全家福！这照片真好看。"}, {"sp": "Anna", "de": "Ja, genau. Meine Oma ist das Geburtstagskind. Sie ist sechzig Jahre alt.", "zh": "是的。我奶奶是寿星，她六十岁了。"}, {"sp": "Luis", "de": "Deine Oma sieht aber sehr fit aus! Raucht sie wirklich nie?", "zh": "你奶奶看起来真健康！她真的从不抽烟吗？"}, {"sp": "Anna", "de": "Nein, sie lebt sehr gesund, steht früh auf und fährt oft Fahrrad. Das ist ihr Hobby.", "zh": "是的，她生活非常健康，早起而且经常骑自行车，那是她的爱好。"}, {"sp": "Luis", "de": "Übrigens, sind der Mann und die Frau dort deine Eltern?", "zh": "顺便问下，那边那位男士和女士是你父母吗？"}, {"sp": "Anna", "de": "Nein, das sind mein Onkel Felix und meine Tante Leoni. Er ist Ingenieur und sie ist Sekretärin. Sie wohnen in Österreich.", "zh": "不是，那是我叔叔菲利克斯和婶婶莱奥妮。他是工程师，她是秘书，他们住在奥地利。"}, {"sp": "Luis", "de": "Ich habe eine Idee: Wir gehen am Samstagabend zusammen ins Kino! Geht das?", "zh": "我有个主意：我们周六晚上一起去看电影吧！行吗？"}, {"sp": "Anna", "de": "Tut mir Leid, ich habe schon eine Verabredung. Wir machen eine Geburtstagsfeier für meine Oma. Wie wäre es am Sonntag?", "zh": "不好意思，我已经有约了。我们要给奶奶办生日聚会。周日怎么样？"}, {"sp": "Luis", "de": "Ja, gern! Gut, abgemacht!", "zh": "好啊，乐意！一言为定！"}]}, {"id": "dlg_u5", "unit": "Einheit 5", "title": "在德国餐厅点餐、祝酒与结账（Im Restaurant）", "bookRef": "《新编大学德语》Unit 5 Text & Intentionen (p.102-103, p.113)", "focus": "餐厅必背神句：Wir hätten gern... / Ich möchte... / Guten Appetit! / Zum Wohl! / Prost! / Zahlen, bitte! / Getrennt oder zusammen? / Stimmt so!", "lines": [{"sp": "Kellnerin", "de": "Guten Abend! Was möchten Sie gerne essen und trinken?", "zh": "晚上好！请问两位想吃点、喝点什么？"}, {"sp": "Thomas", "de": "Wir hätten gerne ein Schnitzel mit Pommes Frites, ein Rindersteak mit Bratkartoffeln und als Vorspeise zwei Zwiebelsuppen.", "zh": "我们想要一份炸猪排配薯条、一份牛排配煎土豆，前菜要两份洋葱汤。"}, {"sp": "Kellnerin", "de": "Und was möchten Sie trinken?", "zh": "那您两位喝什么呢？"}, {"sp": "Xiaoming", "de": "Ich nehme lieber einen Apfelsaft. Oder nein, es ist schon Abend—also zwei Bier, bitte!", "zh": "我更想要一杯苹果汁。哦不，已经晚上了——那就来两杯啤酒吧！"}, {"sp": "Kellnerin", "de": "Bitte schön, Ihr Essen und Ihre Getränke. Guten Appetit!", "zh": "请用，您的菜和饮品。祝您用餐愉快！"}, {"sp": "Thomas", "de": "Danke schön! Na, dann zum Wohl, Xiaoming! Prost!", "zh": "谢谢！来，干杯，小明！干杯！"}, {"sp": "Xiaoming", "de": "Prost! Hm, das Schnitzel schmeckt wirklich lecker. Die Atmosphäre hier gefällt mir sehr gut.", "zh": "干杯！嗯，炸猪排真好吃。我非常喜欢这里的氛围。"}, {"sp": "Thomas", "de": "Entschuldigung, zahlen bitte!", "zh": "不好意思，请结账！"}, {"sp": "Kellnerin", "de": "Hat es geschmeckt? Zahlen Sie getrennt oder zusammen?", "zh": "味道还合口吗？两位分开付还是一起付？"}, {"sp": "Thomas", "de": "Zusammen, bitte. Das macht achtundzwanzig Euro fünfzig? Hier sind dreißig Euro. Stimmt so!", "zh": "一起付。一共 28 欧 50 对吗？给您 30 欧，不用找了！"}, {"sp": "Kellnerin", "de": "Vielen Dank! Auf Wiedersehen!", "zh": "非常感谢！再见！"}]}];
+const A1_PASSAGES = [{"id": "a1_p1", "title": "仿真 A1 短文 1 · 自我介绍与我的大学生活（Vorstellung & Uni）", "theme": "对应 Unit 1–2（相识、语言与交友）", "sentences": [{"de": "Hallo, ich heiße Lukas Weber und komme aus München in Süddeutschland.", "intonation": "↘", "zh": "你好，我叫卢卡斯·韦伯，来自德国南部的慕尼黑。"}, {"de": "Ich bin neunzehn Jahre alt und studiere seit diesem Semester Informatik.", "intonation": "↘", "zh": "我十九岁，从这学期开始攻读计算机科学专业。"}, {"de": "Jetzt wohne ich in einem Studentenwohnheim ganz in der Nähe der Universität.", "intonation": "↘", "zh": "现在我住在一栋离大学非常近的学生宿舍里。"}, {"de": "Mein Zimmer ist nicht sehr groß, aber hell, ruhig und gemütlich.", "intonation": "↘", "zh": "我的房间不是很大，但是明亮、安静又舒适。"}, {"de": "Ich spreche Deutsch, Englisch und lerne auch ein bisschen Chinesisch.", "intonation": "↘", "zh": "我会说德语、英语，也在学一点汉语。"}, {"de": "Chinesisch ist eine interessante, aber manchmal ziemlich schwere Sprache.", "intonation": "↘", "zh": "汉语是一门有趣但有时相当难的语言。"}, {"de": "Am Wochenende spiele ich gern Fußball oder treffe Freunde im Café.", "intonation": "↘", "zh": "周末我喜欢踢足球，或者在咖啡馆和朋友见面。"}, {"de": "Und du? Woher kommst du und was studierst du gern?", "intonation": "↘", "zh": "你呢？你从哪儿来，喜欢学什么专业？"}], "traps": [["München", "[ˈmʏnçən]", "ü 短圆唇 + ch 读 ich-Laut [ç]"], ["Süddeutschland", "[ˈzyːtˌdɔʏtʃlant]", "s 浊音 [z] + eu [ɔʏ] + tsch [tʃ] + 词尾 d 清化 [t]！"], ["neunzehn", "[ˈnɔʏntseːn]", "eu [ɔʏ] + z [ts] + h 静音拉长 e"], ["spreche / Sprache", "[ˈʃprɛçə] / [ˈʃpraːxə]", "词首 sp 读 [ʃp]！spreche 读 [ç]，Sprache 在 a 后读 [x]！"], ["Chinesisch", "[çiˈneːzɪʃ]", "词首 Ch 读 [ç]，s 读浊音 [z]，sch 读 [ʃ]"], ["ziemlich", "[ˈtsiːmlɪç]", "z 读 [ts]，ie 长音 [i:]，ch 读 [ç]"], ["Fußball", "[ˈfuːsbal]", "ß 前 u 读长音 [u:]，ll 前 a 读短音 [a]"]]}, {"id": "a1_p2", "title": "仿真 A1 短文 2 · 德国大学生的一天（Mein Alltag an der Uni）", "theme": "对应 Unit 3（校园作息、时间与高效学习）", "sentences": [{"de": "Von Montag bis Freitag habe ich einen ziemlich vollen Stundenplan.", "intonation": "↘", "zh": "从周一到周五，我的课程表排得相当满。"}, {"de": "Jeden Morgen stehe ich um Viertel vor sieben auf und frühstücke schnell.", "intonation": "↘", "zh": "每天早上我 6 点 45 分起床，快速吃早饭。"}, {"de": "Um acht Uhr beginnt meine erste Vorlesung in Physik oder Mathematik.", "intonation": "↘", "zh": "8 点钟我的第一节物理或数学大课开始。"}, {"de": "Mittags um halb eins esse ich meistens mit meinen Kommilitonen in der Mensa.", "intonation": "↘", "zh": "中午 12 点半我通常和同学们在大学食堂吃饭。"}, {"de": "Das Essen dort ist preiswert und schmeckt oft überraschend gut.", "intonation": "↘", "zh": "那里的饭菜实惠，味道常常出乎意料地好。"}, {"de": "Am Nachmittag lerne ich zwei Stunden in der Bibliothek und mache Hausaufgaben.", "intonation": "↘", "zh": "下午我在图书馆学习两小时并写作业。"}, {"de": "Hast du am Abend noch Zeit für Sport oder Musik?", "intonation": "↗", "zh": "你晚上还有时间运动或听音乐吗？（一般疑问句，句尾升调 ↗！）"}, {"de": "Ja, abends jogge ich im Park, denn Gesundheit ist sehr wichtig!", "intonation": "↘", "zh": "有啊，晚上我在公园慢跑，因为健康非常重要！"}], "traps": [["Stundenplan", "[ˈʃtʊndənplaːn]", "词首 st 读 [ʃt]！"], ["stehe ... auf", "[ˈʃteːə]", "词首 st 读 [ʃt]，h 不发音仅拉长 e"], ["Viertel vor sieben", "[ˈfɪrtəl foːɐ̯ ˈziːbən]", "v 读 [f]！sieben 的 s 读浊音 [z]！"], ["frühstücke", "[ˈfryːʃtʏkə]", "ü 长 + h 静音 + st 词干首读 [ʃt] + ü 短"], ["Physik", "[fyˈziːk]", "ph 读 [f]，y 读 [y]，s 浊音 [z]"], ["halb eins", "[halp aɪns]", "b 词尾清化读 [p]！ei 读 [aɪ]（意为 12:30）"], ["wichtig", "[ˈvɪçtɪç]", "w 读 [v]，ch 和词尾 -ig 都读 [ç]！"]]}, {"id": "a1_p3", "title": "仿真 A1 短文 3 · 我的家庭与周末（Meine Familie in Österreich）", "theme": "对应 Unit 4（家庭、职业与德语区生活）", "sentences": [{"de": "Meine Familie ist nicht besonders groß, aber wir halten immer zusammen.", "intonation": "↘", "zh": "我的家庭不是特别大，但我们一直很团结。"}, {"de": "Meine Eltern wohnen in Wien, der schönen Hauptstadt von Österreich.", "intonation": "↘", "zh": "我父母住在奥地利美丽的首都维也纳。"}, {"de": "Mein Vater arbeitet als Ingenieur in einer großen Firma, und meine Mutter ist Lehrerin.", "intonation": "↘", "zh": "我父亲在一家大公司当工程师，我母亲是教师。"}, {"de": "Ich habe noch eine jüngere Schwester; sie heißt Sophie und besucht das Gymnasium.", "intonation": "↘", "zh": "我还有一个妹妹，她叫索菲，正在读文理中学。"}, {"de": "Am Sonntag besuchen wir oft unsere Großeltern und trinken zusammen Kaffee.", "intonation": "↘", "zh": "周日我们经常去看望祖父母，一起喝咖啡。"}, {"de": "Meine Oma backt dann einen frischen Apfelkuchen, der wunderbar riecht.", "intonation": "↘", "zh": "奶奶那时就会烤一个香喷喷的新鲜苹果蛋糕。"}, {"de": "Im Sommer fahren wir gern mit dem Zug in die Berge oder an einen See.", "intonation": "↘", "zh": "夏天我们喜欢坐火车去山区或者湖边。"}, {"de": "Solche ruhigen Tage mit der Familie machen mich wirklich glücklich.", "intonation": "↘", "zh": "这样和家人共度的宁静时光让我真正感到幸福。"}], "traps": [["Wien", "[viːn]", "w 读 [v]，ie 长音 [i:]"], ["Österreich", "[ˈøːstəraɪç]", "Ö 长圆唇，词中 st 读 [st]，ei 读 [aɪ]，ch 读 [ç]！"], ["Vater", "[ˈfaːtɐ]", "v 读 [f]，-er 弱化为 [ɐ]"], ["Ingenieur", "[ɪnʒeˈni̯øːɐ̯]", "法语借词！读 in-zhe-NYÖHR（高频难词！）"], ["Gymnasium", "[ɡʏmˈnaːziʊm]", "y 读短 [ʏ]，s 浊音 [z]"], ["Großeltern", "[ˈɡroːsˌɛltɐn]", "ß 前 o 长音 [o:]"], ["Zug", "[tsuːk]", "z 读 [ts]，u 长音，词尾 g 清化读 [k]！"], ["glücklich", "[ˈɡlʏklɪç]", "ü 短音，ck 前短元音，-lich 读 [lɪç]"]]}, {"id": "a1_p4", "title": "仿真 A1 短文 4 · 德国饮食与餐厅文化（Essen in Deutschland）", "theme": "对应 Unit 5（德国饮食、地区美食与小费礼仪）", "sentences": [{"de": "Das Essen in Deutschland ist sehr vielfältig und hat viele regionale Spezialitäten.", "intonation": "↘", "zh": "德国的饮食非常多样，有许多地方特色美食。"}, {"de": "In Bayern isst man gern Weißwurst mit Brezel, während Thüringen für seine Rostbratwurst bekannt ist.", "intonation": "↘", "zh": "在巴伐利亚人们爱吃白香肠配椒盐卷饼，而图林根则以烤香肠闻名。"}, {"de": "Außerdem ist Deutschland weltweit berühmt für über dreihundert verschiedene Brotsorten.", "intonation": "↘", "zh": "此外，德国以超过三百种不同种类的面包闻名于世。"}, {"de": "Zum Frühstück essen viele Deutsche Brötchen mit Käse, Wurst, Marmelade oder Honig.", "intonation": "↘", "zh": "早餐时许多德国人吃小面包配奶酪、香肠、果酱或蜂蜜。"}, {"de": "Zu Mittag gibt es meist ein warmes Gericht, aber am Abend isst man oft nur kaltes Abendbrot.", "intonation": "↘", "zh": "午餐通常是热食，但晚上人们常常只吃冷晚餐。"}, {"de": "Am Wochenende gehen Freunde auch gern in ein gemütliches Restaurant.", "intonation": "↘", "zh": "周末朋友们也喜欢去一家舒适的餐厅聚餐。"}, {"de": "Vor dem Essen sagt man freundlich „Guten Appetit!“ und beim Trinken ruft man „Prost!“.", "intonation": "↘", "zh": "开饭前人们友善地说“用餐愉快！”，举杯时喊“干杯！”。"}, {"de": "Beim Bezahlen gibt man meistens fünf bis zehn Prozent Trinkgeld und sagt einfach: „Stimmt so!“", "intonation": "↘", "zh": "结账时通常给 5% 到 10% 的小费，只需说一句：“不用找了！”"}], "traps": [["vielfältig", "[ˈfiːlfɛltɪç]", "v 读 [f]，ie 长音，ä 短音，-ig 读 [ɪç]！"], ["Spezialitäten", "[ʃpetsi̯aliˈtɛːtən]", "sp 词首 [ʃp]，z 读 [ts]，ä 长音"], ["Weißwurst / Brezel", "[ˈvaɪsvʊrst] / [ˈbreːtsəl]", "w [v] + ei [aɪ]；z 读 [ts]"], ["Thüringen", "[ˈtyːrɪŋən]", "th 读 [t]！ü 长音，ng 读 [ŋ]"], ["dreihundert", "[ˈdraɪˌhʊndɐt]", "ei [aɪ] + 词尾 t 清晰"], ["Käse / Honig", "[ˈkɛːzə] / [ˈhoːnɪç]", "Käse 的 s 浊音 [z]；Honig 的 -ig 读 [ɪç]！"], ["Prozent", "[proˈtsɛnt]", "z 读 [ts]，重音在第二音节"], ["Stimmt so", "[ʃtɪmt zoː]", "st 词首读 [ʃt]，so 的 s 浊音 [z]！"]]}];
+const QUIZ = [{"id": "q1", "cat": "CULTURE", "q": "通常所说的德语区核心三国“D-A-CH”分别代表哪三个国家？", "opts": ["德国、奥地利、瑞士", "德国、荷兰、瑞士", "德国、丹麦、奥地利", "德国、比利时、奥地利"], "ans": 0, "exp": "D = Deutschland（德国），A = Austria/Österreich（奥地利），CH = Confoederatio Helvetica/Schweiz（瑞士）。广义的 DACHL 还包括列支敦士登（Liechtenstein）。"}, {"id": "q2", "cat": "CULTURE", "q": "德国、奥地利、瑞士三国的首都分别是？", "opts": ["柏林、维也纳、苏黎世", "柏林、维也纳、伯尔尼", "慕尼黑、维也纳、日内瓦", "法兰克福、萨尔茨堡、伯尔尼"], "ans": 1, "exp": "高频易错坑！瑞士的联邦城市（事实首都）是伯尔尼（Bern），不是苏黎世（Zürich）或日内瓦（Genf）！"}, {"id": "q3", "cat": "CULTURE", "q": "以下关于德国国旗与国徽的说法，哪一项是正确的？", "opts": ["国旗由上至下为黑、白、红三色", "国旗由上至下为黑、红、金三色，国徽图案为联邦鹰（Bundesadler）", "国旗由红、白、红三横条组成", "国旗由左至右为黑、红、黄竖条"], "ans": 1, "exp": "德国国旗为横三色：黑（Schwarz）、红（Rot）、金（Gold）；国徽是金底黑鹰（联邦鹰）。红白红横条是奥地利国旗！"}, {"id": "q4", "cat": "CULTURE", "q": "德意志联邦共和国目前共有多少个联邦州（Bundesländer）？", "opts": ["12 个", "14 个", "16 个", "26 个"], "ans": 2, "exp": "德国共有 16 个联邦州，其中包含 3 个城市州（Stadtstaaten）：柏林（Berlin）、汉堡（Hamburg）、不来梅（Bremen）。26 个州是瑞士！"}, {"id": "q5", "cat": "CULTURE", "q": "德国的国庆日“德国统一日（Tag der Deutschen Einheit）”是每年的哪一天？", "opts": ["10 月 3 日", "11 月 9 日", "5 月 1 日", "7 月 14 日"], "ans": 0, "exp": "1990 年 10 月 3 日两德正式统一，定为德国国庆日。1989 年 11 月 9 日是柏林墙倒塌纪念日。"}, {"id": "q6", "cat": "CULTURE", "q": "在 DACH 德语区三国中，哪一个国家**不**使用欧元（Euro），而是使用本国货币？", "opts": ["德国", "奥地利", "瑞士（瑞士法郎 CHF）", "全部使用欧元"], "ans": 2, "exp": "德国和奥地利均属于欧元区，使用欧元（€）；瑞士非欧盟成员国，使用瑞士法郎（Schweizer Franken, CHF）。"}, {"id": "q7", "cat": "CULTURE", "q": "德语属于哪一个语系和语族，并且具有什么极其显著的拼写特征？", "opts": ["印欧语系罗曼语族；所有动词首字母大写", "印欧语系日耳曼语族；所有名词首字母一律大写", "汉藏语系；句首以外全部小写", "印欧语系斯拉夫语族；没有词性变化"], "ans": 1, "exp": "德语与英语同属印欧语系日耳曼语族（西日耳曼语支），最大书写特点之一是**所有名词首字母一律大写**，且名词分阳性(der)/阴性(die)/中性(das)三性！"}, {"id": "q8", "cat": "CULTURE", "q": "《新编大学德语》第一单元专门对比了德语键盘与美式英语键盘，德语键盘布局最明显的字母位置差异是？", "opts": ["A 和 Q 互换（AZERTY）", "Y 和 Z 互换（QWERTZ），并配有 ä / ö / ü / ß 专用键", "M 和 N 互换", "没有数字键区"], "ans": 1, "exp": "德语区使用 **QWERTZ** 键盘（因为德语中 Z 比 Y 常用得多），右侧直接设有变元音 ä, ö, ü 和 ß 键。"}, {"id": "q9", "cat": "CULTURE", "q": "根据《新编大学德语》Unit 3 阅读，德国历史最悠久的大学是哪一所？", "opts": ["慕尼黑工业大学", "柏林洪堡大学", "海德堡大学（Universität Heidelberg）", "亚琛工业大学"], "ans": 2, "exp": "海德堡大学建于 1386 年，距今已有 600 多年历史，是德国境内最古老的大学。"}, {"id": "q10", "cat": "CULTURE", "q": "在德国传统饮食习惯（新编 Unit 5 阅读）中，一日三餐最典型的特点是？", "opts": ["三餐全部吃热炒", "早餐丰盛热食、午餐吃冷三明治", "午餐多为热餐（Warmes Mittagessen），而晚餐常吃冷面包配奶酪香肠（Abendbrot）", "德国人晚上只喝啤酒不吃主食"], "ans": 2, "exp": "传统上德国人正餐（热餐）在中午，晚餐叫 Abendbrot（直译“晚上的面包”），常吃冷面包配香肠、奶酪。"}, {"id": "q11", "cat": "CULTURE", "q": "关于德国各地特色美食与节庆，以下对应**正确**的是？", "opts": ["巴伐利亚/慕尼黑——白香肠（Weißwurst）与十月节（Oktoberfest）；图林根——烤香肠（Rostbratwurst）", "汉堡——十月节啤酒节", "施瓦本——只吃海鱼", "柏林——不吃面包"], "ans": 0, "exp": "新编 Unit 5 阅读明确提到：北方吃鲜鱼，慕尼黑/巴伐利亚流行 Weißwurst（白香肠），施瓦本爱吃 Käsespätzle 和 Maultaschen，图林根以 Rostbratwurst（烤香肠）闻名。"}, {"id": "q12", "cat": "CULTURE", "q": "在德国餐厅结账时，账单是 28.50 欧元，你递给服务员 30 欧元并说“Stimmt so!”，这表示什么意思？", "opts": ["“算错账了！”", "“请分开买单！”", "“不用找零了！”（多余部分作为小费）", "“味道不太好！”"], "ans": 2, "exp": "德国餐厅通常给 5%–10% 小费，直接说一个凑整金额或说 **Stimmt so!** 即表示“正好/不用找了”。"}, {"id": "q13", "cat": "CULTURE", "q": "关于德语区文化名人，下列哪位著名作曲家出生于奥地利萨尔茨堡（Salzburg）？", "opts": ["约翰·塞巴斯蒂安·巴赫（Bach）", "路德维希·范·贝多芬（Beethoven）", "沃尔夫冈·阿马德乌斯·莫扎特（Mozart）", "理查德·瓦格纳（Wagner）"], "ans": 2, "exp": "莫扎特出生于奥地利萨尔茨堡，维也纳被誉为“音乐之都”；巴赫、贝多芬、瓦格纳均出生于德国。"}, {"id": "q14", "cat": "CULTURE", "q": "德国人极其重视守时（Pünktlichkeit）以及社会生活规范，以下哪项符合德国日常生活现实？", "opts": ["德国绝大多数超市和商场在周日照常 24 小时营业", "周日是法定休息日（Ruhetag），绝大多数商店超市关门歇业；且购买塑料瓶饮料常含瓶子押金（Pfand）", "德国人初次见面都直接称呼对方 du", "德国大学食堂叫 Restaurant"], "ans": 1, "exp": "德国周日商店大多歇业（除火车站/加油站外）；环保押金制（Pfand）非常普及；初次见成年人应用尊称 Sie；大学食堂叫 Mensa。"}, {"id": "q15", "cat": "CULTURE", "q": "德国著名的“双元制（Duales System）”是指什么体系？", "opts": ["两种官方语言并行", "企业实践培训与职业学校理论教学相结合的职业教育体系", "两党轮流执政制度", "大学同时修读两个专业"], "ans": 1, "exp": "双元制职业教育是德国制造业强盛的重要基石，学生在企业当学徒领津贴的同时在职业学校学习理论。"}, {"id": "q16", "cat": "PHONETICS", "q": "在德语中，字母组合 **ei** 和 **ie** 的正确发音分别是？", "opts": ["ei 读 [i:]，ie 读 [aɪ]", "ei 读 [aɪ]（如 mein），ie 读长音 [i:]（如 sie, Bier）", "两者都读 [e:]", "两者都读 [aɪ]"], "ans": 1, "exp": "口语第一易混点！记法：看后面那个字母——e**i** 像英语 I 读 [aɪ]，i**e** 像英语 E 读长音 [i:]！"}, {"id": "q17", "cat": "PHONETICS", "q": "字母组合 **eu** 和 **äu**（如 Deutsch, heute, Häuser）在德语中读作？", "opts": ["[aʊ]", "[ɔʏ]", "[eʊ]", "[u:]"], "ans": 1, "exp": "eu 和 äu 均发复合元音 [ɔʏ]（如 neu, heute, neun, Mäuse, Bäume）。"}, {"id": "q18", "cat": "PHONETICS", "q": "德语中，下列哪一组单词里的 **ch** 应该读作小舌摩擦音 **[x]**（ach-Laut，类似喝水/轻咳音）？", "opts": ["ich, leicht, Milch", "Buch, Woche, Achtung, rauchen", "Chinesisch, Chemie, Mädchen", "Chef, Chance"], "ans": 1, "exp": "核心铁律：ch 在元音 **a, o, u, au** 之后读 [x]（Achtung, Woche, Buch, rauchen）；在其余元音及辅音后读 [ç]（ich, Milch, leicht）。"}, {"id": "q19", "cat": "PHONETICS", "q": "下列哪一组单词中，字母组合 **st / sp** 必须读作卷舌的 **[ʃt] / [ʃp]**？", "opts": ["Fenster, Test, Kunst", "Straße, Stuhl, sprechen, Sport", "Respekt, Aspekt, fast", "ist, bist, Gast"], "ans": 1, "exp": "铁律：st 和 sp 位于**词首或词干首**时读 [ʃt] / [ʃp]（Straße, Sport, sprechen, Verspätung）；在词中或词尾仍读 [st] / [sp]（Fenster, Test, ist）！"}, {"id": "q20", "cat": "PHONETICS", "q": "什么是德语的“词尾清化（Auslautverhärtung）”？下列哪组读音完全正确？", "opts": ["Tag 读 [ta:g]，Hund 读 [hʊnd]", "Tag 末尾 g 读 [k]，Hund 末尾 d 读 [t]，gelb 末尾 b 读 [p]", "所有词尾辅音都不发音", "只有 s 会清化"], "ans": 1, "exp": "浊塞音 b, d, g 出现在音节尾或词尾时必须清化为对应清塞音 [p], [t], [k]！（lieb→[li:p], Hund→[hʊnt], Weg→[ve:k]）"}, {"id": "q21", "cat": "PHONETICS", "q": "在标准德语发音中，词尾 **-ig**（如 wichtig, wenig, fleißig, Honig）通常读作？", "opts": ["[ɪg]", "[ɪk]", "[ɪç]", "[ɪŋ]"], "ans": 2, "exp": "标准德语中词尾 -ig 读作 [ɪç]（与 ich 同韵）！但若后面加了元音词尾（如 wichtiger），g 恢复读 [g]。"}, {"id": "q22", "cat": "PHONETICS", "q": "下列关于德语字母 **w、v、z、j** 发音的描述，哪一项完全正确？", "opts": ["w 读 [w]，z 读 [z]，j 读 [dʒ]", "w 读 [v]，z 读 [ts]，j 读 [j]，本族词 v（如 Vater）读 [f]", "v 永远读 [v]，w 永远读 [w]", "z 读 [s]，j 读 [ʒ]"], "ans": 1, "exp": "初学德语防英语干扰四大核心：w=[v]（Wasser）、z=[ts]（Zeit）、j=[j]（Junge/ja）、本族词 v=[f]（Vater/viel/vier），外来词 v=[v]（Vase/Visum）！"}, {"id": "q23", "cat": "PHONETICS", "q": "以下哪一组单词中的字母 **h** **不发音**，仅起拉长前面元音的作用？", "opts": ["Haus, Hut, helfen", "gehen, Uhr, Sohn, wohnen", "Hand, Hof, Hund", "hallo, halb, heute"], "ans": 1, "exp": "h 在词首/词干首读 [h]；位于元音后（Dehnungs-h，如 gehen, Uhr, Bahn, wohnen, fühlen）完全不发音，标志前面元音读长音！"}, {"id": "q24", "cat": "PHONETICS", "q": "关于德语元音的长短规律，以下哪条判断原则是**正确**的？", "opts": ["双写辅音前的元音读长音（如 Mann, Bett）", "双写元音（aa/ee/oo）、ie、带延音 h 及单辅音前的重读元音通常读长音；双辅音前读短音", "ß 前面的元音一定读短音", "德语不区分长短元音"], "ans": 1, "exp": "Studio 21 核心规律：aa/ee/oo/ie/元音+h/单辅音前常读长音；双写辅音（nn, tt, ss, mm）前读短音；注意 **ß 前必为长元音或复合元音**（Fuß, Straße, weiß）！"}, {"id": "q25", "cat": "PHONETICS", "q": "单词 **Sommer、Sie、sagen、sein** 中的词首字母 **s** 应该读作？", "opts": ["清音 [s]", "浊音 [z]", "卷舌音 [ʃ]", "[ts]"], "ans": 1, "exp": "单字母 s 位于元音之前时读浊擦音 [z]；位于词尾或辅音前读清音 [s]（Haus, Bus）。"}, {"id": "q26", "cat": "PHONETICS", "q": "单词 **sechs**（数字 6）和 **Fuchs**（狐狸）中的字母组合 **chs** 读作？", "opts": ["[xs]", "[çs]", "[ks]", "[ʃs]"], "ans": 2, "exp": "属于同一词干的 chs 读作 [ks]（sechs, Fuchs, wachsen）！"}, {"id": "q27", "cat": "PHONETICS", "q": "德语中以 **-tion** 结尾的国际词（如 Nation, Lektion, Funktion）词尾应读作？", "opts": ["像英语 [ʃn]", "[tsio:n]（重音在词尾！）", "[tɪɔn]", "[sjo:n]"], "ans": 1, "exp": "千万别按英语读成 -shun！德语 -tion 读 [tsio:n]，且重音落在词尾（Na-ti-ON, Lek-ti-ON）！"}, {"id": "q28", "cat": "PHONETICS", "q": "在德语正字法中，如果键盘打不出变元音 **ä、ö、ü** 或 **ß**，规范的替代写法分别是？", "opts": ["a, o, u, b", "ae, oe, ue, ss", "ai, oi, ui, sz", "e, o, y, s"], "ans": 1, "exp": "标准转写：ä=ae, ö=oe, ü=ue, ß=ss（例如 München → Muenchen，Straße → Strasse）。"}, {"id": "q29", "cat": "PHONETICS", "q": "德语单词 **Theater** 和 **Thomas** 中的 **th** 应该怎么读？", "opts": ["像英语咬舌音 [θ]", "直接读清塞音 [t]", "读 [ð]", "读 [th] 两个音"], "ans": 1, "exp": "德语里没有英语的咬舌音 [θ]！所有 th 组合（Theater, Thomas, Rhythmus）一律干脆读 [t]！"}, {"id": "q30", "cat": "PHONETICS", "q": "关于德语句子语调（Intonation），一般疑问句（没有疑问词、动词居首，如 „Kommst du aus China?“）句尾应使用什么语调？", "opts": ["明显升调（↗）", "明显降调（↘）", "完全平调", "先降后平"], "ans": 0, "exp": "德语语调铁律：陈述句（↘）、带 w- 疑问词的特殊疑问句（Wie heißt du? ↘）用降调；一般疑问句（Ja/Nein 问句，如 Ist der Platz frei? ↗）用升调！"}, {"id": "q31", "cat": "GRAMMAR", "q": "德语钟点 **„Es ist halb acht.“** 究竟表示几点钟？", "opts": ["8 点 30 分", "7 点 30 分", "8 点 15 分", "7 点 45 分"], "ans": 1, "exp": "德语 A1 头号必考陷阱！halb + 数字 N 表示“距 N 点还差半小时”，即 **(N-1):30**！所以 halb acht = 7:30，halb zwölf = 11:30！"}, {"id": "q32", "cat": "GRAMMAR", "q": "德语时间 **„Viertel vor zwölf“** 和 **„Viertel nach sechs“** 分别是几点？", "opts": ["12:15 和 5:45", "11:45 和 6:15", "11:15 和 6:45", "12:45 和 6:15"], "ans": 1, "exp": "vor = 差（……之前），nach = 过（……之后），Viertel = 一刻钟（15分）。Viertel vor zwölf = 11:45，Viertel nach sechs = 6:15！"}, {"id": "q33", "cat": "GRAMMAR", "q": "动词 **sein**（是）在现在时的变位：„Ich ___ Student, du ___ aus China, wir ___ in Xi'an.“ 应填入？", "opts": ["bin / bist / sind", "ist / bin / seid", "bin / ist / sind", "bist / bin / sind"], "ans": 0, "exp": "sein 完整变位必背：ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind！"}, {"id": "q34", "cat": "GRAMMAR", "q": "德语陈述句中，**变位动词**永远位于句子的第几位？", "opts": ["第一位", "第二位（语序铁律！）", "最后一位", "任意位置"], "ans": 1, "exp": "德语陈述句和特殊疑问句中，变位动词永远占第 2 语法位！如：Heute **lerne** ich Deutsch.（不是 Heute ich lerne...）"}, {"id": "q35", "cat": "GRAMMAR", "q": "见到陌生老师或长辈，询问对方姓名最礼貌的说法是？", "opts": ["Wie heißt du?", "Wie heißen Sie? / Wie ist Ihr Name bitte?", "Wer bist du denn?", "Was ist dein Name?"], "ans": 1, "exp": "对长辈、老师、陌生成年人必须使用尊称 **Sie**（首字母永远大写）及其物主代词 **Ihr**。"}, {"id": "q36", "cat": "GRAMMAR", "q": "在《新编》Unit 2 食堂里想问“这里有人坐吗？”，最地道的德语是？", "opts": ["Ist der Platz hier frei?", "Haben Sie einen Tisch?", "Wo ist der Stuhl?", "Kann ich hier essen?"], "ans": 0, "exp": "Unit 2 Text B 首句：Hallo, ist der Platz hier frei? — Ja, bitte."}, {"id": "q37", "cat": "GRAMMAR", "q": "对于否定疑问句 **„Raucht deine Oma nie?“（你奶奶从不抽烟吗？）**，如果事实是“**不，她偶尔抽**”，德语应回答？", "opts": ["Ja, manchmal.", "Doch, manchmal schon, aber selten.", "Nein, manchmal.", "Bitte, manchmal."], "ans": 1, "exp": "Unit 4 核心语法！推翻一个带 nicht / kein / nie 的否定疑问句时，不能用 Ja，必须用 **Doch**（意为“不，才不是呢/其实有”）！"}, {"id": "q38", "cat": "GRAMMAR", "q": "否定词 **kein** 和 **nicht** 的基本用法区分，下列哪句完全正确？", "opts": ["Ich habe nicht Zeit.", "Ich habe keine Zeit. / Das Buch ist nicht teuer.", "Das ist kein gut.", "Ich trinke nicht Bier."], "ans": 1, "exp": "**kein** 用于否定带不定冠词或零冠词的名词（keine Zeit, kein Bier）；**nicht** 用于否定动词、形容词、副词及带定冠词/物主代词的名词。"}, {"id": "q39", "cat": "GRAMMAR", "q": "可分动词 **aufstehen**（起床）在陈述句 „Ich ___ um sieben Uhr ___.“ 中如何正确使用？", "opts": ["Ich aufstehe um sieben Uhr.", "Ich stehe um sieben Uhr auf.", "Ich stehen um sieben Uhr auf.", "Aufstehe ich um sieben Uhr."], "ans": 1, "exp": "Unit 4 核心语法！可分动词现在时变位时，动词主干占第 2 位，可分前缀（auf-, ein-, an-, mit- 等）甩到句末！"}, {"id": "q40", "cat": "GRAMMAR", "q": "在餐厅礼貌点餐说“我想要一杯苹果汁”，以下哪句最地道准确？", "opts": ["Ich möchte einen Apfelsaft, bitte.", "Ich will einen Apfelsaft.", "Gib mir Apfelsaft!", "Ich habe einen Apfelsaft."], "ans": 0, "exp": "Unit 5 核心交际！点餐用 **Ich möchte...** 或 **Wir hätten gern...** 最礼貌；Apfelsaft 为阳性名词，作第四格宾语用 einen。"}, {"id": "q41", "cat": "GRAMMAR", "q": "别人祝你用餐愉快说 **„Guten Appetit!“**，你应该回复？", "opts": ["Auf Wiedersehen!", "Gleichfalls! / Danke, gleichfalls!", "Entschuldigung!", "Stimmt so!"], "ans": 1, "exp": "Gleichfalls! = 同祝/彼此彼此！（Unit 5 必背礼貌应答）"}, {"id": "q42", "cat": "GRAMMAR", "q": "听不清对方说的话想请对方重复，礼貌的说法是？", "opts": ["Was?", "Wie bitte?", "Wer denn?", "Warum?"], "ans": 1, "exp": "**Wie bitte?** = 请您再说一遍 / 您说什么？（类似英语 Pardon?，千万别单说 Was?，那样很粗鲁！）"}, {"id": "q43", "cat": "GRAMMAR", "q": "德语中询问“你来自哪里？”以及正确回答“我来自中国”是？", "opts": ["Wo kommst du? — Ich komme in China.", "Woher kommst du? — Ich komme aus China.", "Wohin kommst du? — Ich komme von China.", "Wann kommst du? — Ich bin China."], "ans": 1, "exp": "三大地点疑问词必分清：**Wo**（在哪里，静态）、**Woher**（从哪里来，配 aus）、**Wohin**（去哪里，配 nach/in）。"}, {"id": "q44", "cat": "GRAMMAR", "q": "名词 **der Tisch（桌子）、die Lampe（灯）、das Buch（书）** 分别对应哪种语法词性？", "opts": ["中性、阴性、阳性", "阳性、阴性、中性", "阴性、阳性、中性", "复数、单数、中性"], "ans": 1, "exp": "德语第一格定冠词：**der** = 阳性 (m.)，**die** = 阴性 (f.) / 复数 (Pl.)，**das** = 中性 (n.)。"}, {"id": "q45", "cat": "GRAMMAR", "q": "在德国餐厅，服务员问 **„Zahlen Sie getrennt oder zusammen?“** 是什么意思？", "opts": ["您刷卡还是付现金？", "您在这里吃还是打包？", "您各位分开结账（AA）还是一起结账？", "您需要发票吗？"], "ans": 2, "exp": "Unit 5 高频场景！**getrennt** = 分开付（AA制，在德国朋友聚餐非常常见），**zusammen** = 一起付。"}];
+
+const STORAGE_KEY = "deutsch_study_progress_v1";
+const state = {
+  mode: "phonetics",
+  phonTab: "alpha",
+  dlgIdx: 0,
+  dlgMaskDe: false,
+  a1Idx: 0,
+  a1ShowIntonation: true,
+  a1DrawnRandom: false,
+  quizCat: "ALL",
+  quizDeck: [],
+  quizIdx: 0,
+  quizAnswered: false,
+  quizPicked: -1,
+  rate: Number(localStorage.getItem("deutsch_study_rate") || 1.0),
+  isRec: false,
+  recUrl: null,
+  sttText: "",
+  mediaRec: null,
+  chunks: [],
+  recognition: null,
+  prog: { dlg: {}, a1: {}, quizOk: {}, quizWrong: {} }
+};
+
+function loadProg() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state.prog = { dlg: p.dlg || {}, a1: p.a1 || {}, quizOk: p.quizOk || {}, quizWrong: p.quizWrong || {} };
+    }
+  } catch {}
+}
+function saveProg() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.prog)); } catch {}
+  updateTopStats();
+}
+function updateTopStats() {
+  const e1 = document.getElementById("st-dlg"), e2 = document.getElementById("st-a1"), e3 = document.getElementById("st-quiz");
+  if (e1) e1.textContent = `${Object.values(state.prog.dlg).filter(Boolean).length}/${DIALOGUES.length}`;
+  if (e2) e2.textContent = `${Object.values(state.prog.a1).filter(Boolean).length}/${A1_PASSAGES.length}`;
+  if (e3) e3.textContent = `${Object.keys(state.prog.quizOk).length}/${QUIZ.length}`;
+}
+
+// Liquid Glass sliding indicator engine
+function positionGlassThumb(seg, instant) {
+  if (!seg) return;
+  const thumb = seg.querySelector(".glass-thumb");
+  const active = seg.querySelector("button.active");
+  if (!thumb || !active) return;
+  if (instant) thumb.style.transition = "none";
+  thumb.style.width = active.offsetWidth + "px";
+  thumb.style.transform = `translateX(${active.offsetLeft}px)`;
+  thumb.style.opacity = "1";
+  if (instant) {
+    thumb.offsetHeight;
+    thumb.style.transition = "";
+  }
+}
+function refreshAllThumbs(instant) {
+  document.querySelectorAll(".glass-seg").forEach(seg => positionGlassThumb(seg, instant));
+}
+window.addEventListener("resize", () => refreshAllThumbs(true));
+
+// Audio Engine
+let _curAudio = null, _phonAbort = false, _voices = [];
+if ("speechSynthesis" in window) {
+  const lv = () => { _voices = window.speechSynthesis.getVoices() || []; };
+  lv();
+  window.speechSynthesis.onvoiceschanged = lv;
+}
+
+function stopAllAudio() {
+  _phonAbort = true;
+  if (_curAudio) { try { _curAudio.pause(); _curAudio.currentTime = 0; } catch {} _curAudio = null; }
+  document.querySelectorAll("audio").forEach(a => { try { a.pause(); } catch {} });
+  document.querySelectorAll(".line-row.speaking").forEach(el => el.classList.remove("speaking"));
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+}
+
+function applySpeedToPlayers() {
+  document.querySelectorAll("audio.track-player").forEach(a => { try { a.playbackRate = state.rate; } catch {} });
+}
+
+function speakDeBrowser(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const vs = _voices.length ? _voices : window.speechSynthesis.getVoices();
+    const best = vs.find(v => v.lang && v.lang.toLowerCase().startsWith("de") && /katja|conrad|natural|neural|google/i.test(v.name))
+      || vs.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+    if (best) { u.voice = best; u.lang = best.lang; } else u.lang = "de-DE";
+    u.rate = state.rate;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+
+function playLocalMp3(relPath, fallbackText, rowEl) {
+  stopAllAudio();
+  if (rowEl) rowEl.classList.add("speaking");
+  const a = new Audio(relPath);
+  a.playbackRate = state.rate;
+  _curAudio = a;
+  const done = () => { if (rowEl) rowEl.classList.remove("speaking"); };
+  let fell = false;
+  const fb = () => { done(); if (!fell && fallbackText) { fell = true; speakDe(fallbackText); } };
+  a.onended = done;
+  a.onerror = fb;
+  const p = a.play();
+  if (p && p.catch) p.catch(fb);
+}
+
+function speakLetter(lt) {
+  const key = String(lt || "").trim().split(/\s+/)[0];
+  const fn = AUDIO_MAP && AUDIO_MAP.letters && AUDIO_MAP.letters[key];
+  if (fn) { playLocalMp3("./audio/words/" + fn, key); return; }
+  speakDeBrowser(key);
+}
+
+function speakDe(rawText) {
+  const text = String(rawText || "").trim();
+  if (!text) return;
+  const fn = AUDIO_MAP && AUDIO_MAP.words && AUDIO_MAP.words[text];
+  if (fn) { playLocalMp3("./audio/words/" + fn, text); return; }
+  stopAllAudio();
+  speakDeBrowser(text);
+}
+
+function playUrlAsync(url, fallbackText) {
+  return new Promise(resolve => {
+    const a = new Audio(url);
+    a.playbackRate = state.rate;
+    _curAudio = a;
+    let done = false;
+    const fin = () => { if (!done) { done = true; resolve(); } };
+    a.onended = fin;
+    a.onerror = () => { if (fallbackText) speakDeBrowser(fallbackText); setTimeout(fin, 900); };
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { if (fallbackText) speakDeBrowser(fallbackText); setTimeout(fin, 900); });
+  });
+}
+
+async function playPhoneticsBatch() {
+  stopAllAudio();
+  _phonAbort = false;
+  if (state.phonTab === "phrases") {
+    for (let i = 0; i < STUDIO_PHRASES.length; i++) {
+      if (_phonAbort) break;
+      await playUrlAsync("./audio/lines/ph_" + i + ".mp3", STUDIO_PHRASES[i][0]);
+      await new Promise(r => setTimeout(r, 320));
+    }
+    return;
+  }
+  if (state.phonTab === "alpha") {
+    for (const a of ALPHABET) {
+      if (_phonAbort) break;
+      const lt = a.l.split(/\s+/)[0];
+      const lfn = AUDIO_MAP.letters[lt];
+      if (lfn) { await playUrlAsync("./audio/words/" + lfn, lt); await new Promise(r => setTimeout(r, 220)); }
+      if (_phonAbort) break;
+      const wfn = AUDIO_MAP.words[a.w];
+      if (wfn) { await playUrlAsync("./audio/words/" + wfn, a.w); await new Promise(r => setTimeout(r, 340)); }
+    }
+    return;
+  }
+  let words = [];
+  if (state.phonTab === "vokale") VOWELS.forEach(v => words.push(...v.words.slice(0, 4), ...v.pairWords.slice(0, 2)));
+  else if (state.phonTab === "diphthonge") DIPHTHONGS.forEach(d => words.push(...d.words));
+  else if (state.phonTab === "konsonanten") CONSONANTS.forEach(c => words.push(...c.words.slice(0, 5)));
+  for (const w of words) {
+    if (_phonAbort) break;
+    const fn = AUDIO_MAP.words[w];
+    if (fn) await playUrlAsync("./audio/words/" + fn, w);
+    await new Promise(r => setTimeout(r, 320));
+  }
+}
+
+// Recorder
+async function toggleRec() {
+  if (state.isRec) {
+    state.isRec = false;
+    if (state.recognition) { try { state.recognition.stop(); } catch {} state.recognition = null; }
+    if (state.mediaRec && state.mediaRec.state !== "inactive") state.mediaRec.stop();
+    else render();
+    return;
+  }
+  stopAllAudio();
+  state.chunks = []; state.recUrl = null; state.sttText = "";
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mr = new MediaRecorder(stream);
+    state.mediaRec = mr;
+    mr.ondataavailable = e => { if (e.data && e.data.size > 0) state.chunks.push(e.data); };
+    mr.onstop = () => {
+      state.recUrl = URL.createObjectURL(new Blob(state.chunks, { type: "audio/webm" }));
+      stream.getTracks().forEach(t => t.stop());
+      render();
+    };
+    mr.start();
+    state.isRec = true;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try {
+        const r = new SR();
+        r.lang = "de-DE"; r.continuous = true; r.interimResults = true;
+        r.onresult = ev => {
+          let txt = "";
+          for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + " ";
+          state.sttText = txt.trim();
+          const box = document.getElementById("de-stt-box");
+          if (box) box.textContent = state.sttText || "正在聆听…";
+        };
+        r.start(); state.recognition = r;
+      } catch {}
+    }
+    render();
+  } catch {
+    alert("请允许麦克风权限后再试。");
+  }
+}
+
+function recControlHtml() {
+  return `
+    <button class="pill-btn ${state.isRec ? 'crimson' : ''}" onclick="toggleRec()">
+      ${state.isRec ? '<span class="rec-dot"></span>停止录音' : '录音'}
+    </button>
+    ${state.recUrl ? `<audio controls src="${state.recUrl}" style="height:34px;max-width:210px;"></audio>` : ''}
+  `;
+}
+
+function sttHtml() {
+  return (state.isRec || state.sttText)
+    ? `<div class="stt-pill" id="de-stt-box">${state.sttText || "正在聆听…"}</div>`
+    : "";
+}
+
+function buildQuizDeck(shuffle = false) {
+  let list = QUIZ.filter(q => {
+    if (state.quizCat === "ALL") return true;
+    if (state.quizCat === "WRONG") return !!state.prog.quizWrong[q.id];
+    return q.cat === state.quizCat;
+  });
+  if (shuffle) list = [...list].sort(() => Math.random() - 0.5);
+  state.quizDeck = list; state.quizIdx = 0; state.quizAnswered = false; state.quizPicked = -1;
+}
+
+// Renderers
+function render() {
+  updateTopStats();
+  const app = document.getElementById("app");
+  if (state.mode === "phonetics") renderPhonetics(app);
+  else if (state.mode === "dialogues") renderDialogues(app);
+  else if (state.mode === "a1") renderA1(app);
+  else if (state.mode === "quiz") renderQuiz(app);
+  else renderCheatSheet(app);
+  requestAnimationFrame(() => {
+    refreshAllThumbs(false);
+    applySpeedToPlayers();
+  });
+}
+
+function renderPhonetics(app) {
+  const titles = {
+    alpha: ["PHONETIK · 01", "德语字母表"],
+    vokale: ["PHONETIK · 02", "长短元音与变元音"],
+    diphthonge: ["PHONETIK · 03", "三大复合元音"],
+    konsonanten: ["PHONETIK · 04", "辅音与组合规则"],
+    phrases: ["STUDIO 21 · P.18", "32 组长短音对比"]
+  };
+  const courseMp3 = {
+    alpha: "./audio/course/01_alphabet.mp3",
+    vokale: "./audio/course/02_vokale.mp3",
+    diphthonge: "./audio/course/03_diphthonge.mp3",
+    konsonanten: "./audio/course/04_konsonanten.mp3",
+    phrases: "./audio/course/02_vokale.mp3"
+  };
+  const [eyebrow, title] = titles[state.phonTab];
+
+  let body = "";
+  if (state.phonTab === "alpha") {
+    body = `<div class="alpha-grid">${ALPHABET.map(a => `
+      <div class="alpha-card" onclick="speakDe('${a.w.replace(/'/g,"\\'")}')">
+        <div class="alpha-top" onclick="event.stopPropagation();speakLetter('${a.l.split(' ')[0]}')" title="点击听字母读音"><span class="alpha-letter">${a.l}</span><span class="alpha-ipa">${a.ipa}</span></div>
+        <div class="alpha-word">${a.w}</div>
+        <div class="alpha-zh">${a.zh}</div>
+        <div class="alpha-tip">${a.tip}</div>
+      </div>`).join("")}</div>`;
+  } else if (state.phonTab === "vokale") {
+    body = `<div class="phon-list">${VOWELS.map(v => `
+      <div class="phon-block">
+        <div class="phon-head"><span class="phon-ipa">${v.ipa}</span><span class="phon-spell">${v.spell}</span></div>
+        <div class="w-chips">${v.words.map(w => `<button class="w-chip" onclick="speakDe('${w}')">${w}</button>`).join("")}</div>
+        <div class="phon-head" style="margin-top:16px;"><span class="phon-ipa" style="color:var(--ink);font-size:1.3rem;">${v.pairIpa}</span><span class="phon-spell">${v.pairSpell}</span></div>
+        <div class="w-chips">${v.pairWords.map(w => `<button class="w-chip short" onclick="speakDe('${w}')">${w}</button>`).join("")}</div>
+        <div class="phon-rule">${v.exc}</div>
+      </div>`).join("")}</div>`;
+  } else if (state.phonTab === "diphthonge") {
+    body = `<div class="phon-list">${DIPHTHONGS.map(d => `
+      <div class="phon-block">
+        <div class="phon-head"><span class="phon-ipa">${d.ipa}</span><span class="phon-spell">${d.spell}</span></div>
+        <div class="w-chips">${d.words.map(w => `<button class="w-chip" onclick="speakDe('${w}')">${w}</button>`).join("")}</div>
+        <div class="phon-rule">${d.rule}</div>
+      </div>`).join("")}</div>`;
+  } else if (state.phonTab === "konsonanten") {
+    body = `<div class="phon-list">${CONSONANTS.map(c => `
+      <div class="phon-block">
+        <div class="phon-cat">${c.cat}</div>
+        <div class="phon-head"><span class="phon-ipa">${c.ipa}</span><span class="phon-spell">${c.spell}</span></div>
+        <div class="w-chips">${c.words.map(w => `<button class="w-chip" onclick="speakDe('${w}')">${w}</button>`).join("")}</div>
+        <div class="phon-rule">${c.rule}</div>
+      </div>`).join("")}</div>`;
+  } else {
+    body = `<div class="alpha-grid">${STUDIO_PHRASES.map(([de, zh], idx) => `
+      <div class="alpha-card" onclick="playLocalMp3('./audio/lines/ph_${idx}.mp3','${de.replace(/'/g,"\\'")}')">
+        <div class="alpha-word" style="font-family:var(--serif);font-size:1.22rem;font-weight:500;">${de}</div>
+        <div class="alpha-zh" style="margin-top:6px;">${zh}</div>
+      </div>`).join("")}</div>`;
+  }
+
+  app.innerHTML = `
+    <div class="view-head">
+      <div>
+        <div class="eyebrow">${eyebrow}</div>
+        <h1 class="display-title">${title}</h1>
+      </div>
+      <div class="glass-seg" id="sub-seg">
+        <div class="glass-thumb"></div>
+        <button class="${state.phonTab==='alpha'?'active':''}" onclick="switchPhon('alpha')">字母</button>
+        <button class="${state.phonTab==='vokale'?'active':''}" onclick="switchPhon('vokale')">元音</button>
+        <button class="${state.phonTab==='diphthonge'?'active':''}" onclick="switchPhon('diphthonge')">复合元音</button>
+        <button class="${state.phonTab==='konsonanten'?'active':''}" onclick="switchPhon('konsonanten')">辅音</button>
+        <button class="${state.phonTab==='phrases'?'active':''}" onclick="switchPhon('phrases')">p.18 对比</button>
+      </div>
+    </div>
+
+    <div class="control-dock">
+      <audio class="track-player dock-audio" controls src="${courseMp3[state.phonTab]}" onplay="this.playbackRate=state.rate"></audio>
+      <div class="dock-group">
+        <button class="pill-btn solid" onclick="playPhoneticsBatch()">逐词连播</button>
+        <button class="pill-btn ghost" onclick="stopAllAudio()">停止</button>
+        ${recControlHtml()}
+      </div>
+    </div>
+    ${sttHtml()}
+    ${body}
+  `;
+}
+
+window.switchPhon = function (tab) {
+  stopAllAudio();
+  state.phonTab = tab;
+  render();
+};
+
+function renderDialogues(app) {
+  const cur = DIALOGUES[state.dlgIdx];
+  const done = !!state.prog.dlg[cur.id];
+  app.innerHTML = `
+    <div class="view-head">
+      <div>
+        <div class="eyebrow">${cur.unit} · ${cur.bookRef}</div>
+        <h1 class="display-title">${cur.title.split('（')[0]}</h1>
+        <p class="display-sub">${cur.focus}</p>
+      </div>
+      <div class="glass-seg" id="sub-seg">
+        <div class="glass-thumb"></div>
+        ${DIALOGUES.map((d, i) => `
+          <button class="${i===state.dlgIdx?'active':''}" onclick="stopAllAudio();state.dlgIdx=${i};render()">
+            ${d.unit.replace('Einheit ','U')}${i===1?'a':(i===2?'b':'')}${state.prog.dlg[d.id]?' · ✓':''}
+          </button>`).join("")}
+      </div>
+    </div>
+
+    <div class="control-dock">
+      <audio class="track-player dock-audio" controls src="./audio/${cur.id}.mp3" onplay="this.playbackRate=state.rate"></audio>
+      <div class="dock-group">
+        ${recControlHtml()}
+        <button class="pill-btn ${state.dlgMaskDe?'solid':''}" onclick="state.dlgMaskDe=!state.dlgMaskDe;render()">${state.dlgMaskDe ? '显示德文' : '隐藏德文'}</button>
+        <button class="pill-btn ${done?'ok':''}" onclick="state.prog.dlg['${cur.id}']=!state.prog.dlg['${cur.id}'];saveProg();render()">${done ? '已掌握' : '标记过关'}</button>
+      </div>
+    </div>
+    ${sttHtml()}
+
+    <div class="script-list">
+      ${cur.lines.map((ln, idx) => `
+        <div class="line-row ${idx % 2 === 1 ? 'alt' : ''}" onclick="playLocalMp3('./audio/lines/${cur.id}_${idx}.mp3','${ln.de.replace(/'/g,"\\'")}',this)">
+          <span class="sp-tag">${ln.sp}</span>
+          <div>
+            <div class="line-de"><span class="${state.dlgMaskDe?'de-masked':''}" onclick="if(this.classList.contains('de-masked')){event.stopPropagation();this.classList.toggle('shown');}">${ln.de}</span></div>
+            <div class="line-zh">${ln.zh}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+  `;
+}
+
+function renderA1(app) {
+  const cur = A1_PASSAGES[state.a1Idx];
+  const done = !!state.prog.a1[cur.id];
+  app.innerHTML = `
+    <div class="view-head">
+      <div>
+        <div class="eyebrow">A1 SPRECHEN · ${cur.theme}</div>
+        <h1 class="display-title">${cur.title.replace(/^仿真 A1 短文 \d+ · /,'').split('（')[0]}</h1>
+      </div>
+      <div class="glass-seg" id="sub-seg">
+        <div class="glass-thumb"></div>
+        ${A1_PASSAGES.map((p, i) => `
+          <button class="${i===state.a1Idx?'active':''}" onclick="stopAllAudio();state.a1Idx=${i};state.a1DrawnRandom=false;render()">
+            短文 ${i+1}${state.prog.a1[p.id]?' · ✓':''}
+          </button>`).join("")}
+      </div>
+    </div>
+
+    <div class="control-dock">
+      <audio class="track-player dock-audio" controls src="./audio/${cur.id}.mp3" onplay="this.playbackRate=state.rate"></audio>
+      <div class="dock-group">
+        ${recControlHtml()}
+        <button class="pill-btn" onclick="stopAllAudio();state.a1Idx=Math.floor(Math.random()*A1_PASSAGES.length);state.a1DrawnRandom=true;render()">随机抽签</button>
+        <button class="pill-btn ${state.a1ShowIntonation?'solid':''}" onclick="state.a1ShowIntonation=!state.a1ShowIntonation;render()">语调 ↘↗</button>
+        <button class="pill-btn ${done?'ok':''}" onclick="state.prog.a1['${cur.id}']=!state.prog.a1['${cur.id}'];saveProg();render()">${done ? '已过关' : '标记过关'}</button>
+      </div>
+    </div>
+    ${sttHtml()}
+
+    <div class="script-list">
+      ${cur.sentences.map((s, idx) => `
+        <div class="line-row" onclick="playLocalMp3('./audio/lines/${cur.id}_${idx}.mp3','${s.de.replace(/'/g,"\\'")}',this)">
+          <span class="sp-tag">${String(idx+1).padStart(2,'0')}</span>
+          <div>
+            <div class="line-de">${s.de}${state.a1ShowIntonation ? `<span class="inton-arrow ${s.intonation==='↗'?'up':''}">${s.intonation}</span>` : ''}</div>
+            <div class="line-zh">${s.zh}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <div class="section-kicker">易错词排雷</div>
+    <div class="alpha-grid">
+      ${cur.traps.map(([w, ipa, tip]) => `
+        <div class="alpha-card" onclick="speakDe('${w.split('/')[0].replace(/'/g,"\\'")}')">
+          <div class="alpha-word">${w}</div>
+          <div class="alpha-ipa" style="margin-top:4px;">${ipa}</div>
+          <div class="alpha-tip">${tip}</div>
+        </div>`).join("")}
+    </div>
+  `;
+}
+
+function renderQuiz(app) {
+  if (!state.quizDeck.length) buildQuizDeck(false);
+  const wrongCnt = Object.keys(state.prog.quizWrong).length;
+  const cur = state.quizDeck[state.quizIdx];
+
+  app.innerHTML = `
+    <div class="view-head">
+      <div>
+        <div class="eyebrow">TEST · 45 QUESTIONS</div>
+        <h1 class="display-title">堂测自测</h1>
+      </div>
+      <div class="dock-group">
+        <div class="glass-seg" id="sub-seg">
+          <div class="glass-thumb"></div>
+          <button class="${state.quizCat==='ALL'?'active':''}" onclick="state.quizCat='ALL';buildQuizDeck(false);render()">全部</button>
+          <button class="${state.quizCat==='CULTURE'?'active':''}" onclick="state.quizCat='CULTURE';buildQuizDeck(false);render()">文化</button>
+          <button class="${state.quizCat==='PHONETICS'?'active':''}" onclick="state.quizCat='PHONETICS';buildQuizDeck(false);render()">语音</button>
+          <button class="${state.quizCat==='GRAMMAR'?'active':''}" onclick="state.quizCat='GRAMMAR';buildQuizDeck(false);render()">语法</button>
+          <button class="${state.quizCat==='WRONG'?'active':''}" onclick="state.quizCat='WRONG';buildQuizDeck(false);render()">错题 ${wrongCnt}</button>
+        </div>
+        <button class="pill-btn crimson" onclick="buildQuizDeck(true);state.quizDeck=state.quizDeck.slice(0,15);render()">随机 15 题</button>
+      </div>
+    </div>
+
+    ${!cur ? `<div class="sheet-card" style="text-align:center;padding:56px 24px;color:var(--muted);">当前分类暂无题目</div>` : `
+      <div class="quiz-wrap">
+        <div class="quiz-meta">
+          <span>${cur.cat==='CULTURE'?'德语区文化':(cur.cat==='PHONETICS'?'语音铁律':'A1 语法交际')}</span>
+          <span>${state.quizIdx + 1} / ${state.quizDeck.length}</span>
+        </div>
+        <div class="quiz-q">${cur.q.replace(/\*\*(.+?)\*\*/g, '<span style="color:var(--crimson)">$1</span>')}</div>
+        <div class="opt-grid">
+          ${cur.opts.map((opt, i) => {
+            let cls = "";
+            if (state.quizAnswered) {
+              if (i === cur.ans) cls = "ok";
+              else if (i === state.quizPicked) cls = "bad";
+            }
+            return `<button class="opt-btn ${cls}" ${state.quizAnswered ? 'disabled' : ''} onclick="pickQuiz(${i})"><span class="opt-key">${"ABCD"[i]}</span><span>${opt}</span></button>`;
+          }).join("")}
+        </div>
+        ${state.quizAnswered ? `<div class="fb-card ${state.quizPicked === cur.ans ? 'ok' : 'bad'}"><b>${state.quizPicked === cur.ans ? '正确' : '答案：' + 'ABCD'[cur.ans]}</b> · ${cur.exp.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</div>` : ''}
+        <div class="dock-group" style="justify-content:space-between;">
+          <button class="pill-btn" onclick="if(state.quizIdx>0){state.quizIdx--;state.quizAnswered=false;state.quizPicked=-1;render()}">上一题</button>
+          <button class="pill-btn solid" onclick="state.quizIdx=(state.quizIdx+1)%state.quizDeck.length;state.quizAnswered=false;state.quizPicked=-1;render()">下一题</button>
+        </div>
+      </div>
+    `}
+  `;
+}
+
+window.pickQuiz = function (i) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true; state.quizPicked = i;
+  const cur = state.quizDeck[state.quizIdx];
+  if (i === cur.ans) { state.prog.quizOk[cur.id] = true; delete state.prog.quizWrong[cur.id]; }
+  else { state.prog.quizWrong[cur.id] = true; }
+  saveProg(); render();
+};
+
+function renderCheatSheet(app) {
+  app.innerHTML = `
+    <div class="view-head">
+      <div>
+        <div class="eyebrow">KULTUR &amp; KOMPAKT</div>
+        <h1 class="display-title">德语区文化与速查</h1>
+      </div>
+    </div>
+    <div class="sheet-grid">
+      <section class="sheet-block">
+        <div class="sheet-head">
+          <h2>DACHL 德语区版图</h2>
+          <span class="sheet-tag">Deutschsprachiger Raum</span>
+        </div>
+        <div class="dachl-grid">
+          <div class="dachl-card">
+            <span class="dachl-code">D · DE</span>
+            <div class="dachl-name">德国</div>
+            <div class="dachl-de">Deutschland</div>
+            <div class="dachl-meta">首都 Berlin · 欧元 €</div>
+            <div class="dachl-desc">16 个联邦州，含柏林、汉堡、不来梅三座城市州；欧洲最大经济体与核心德语区。</div>
+          </div>
+          <div class="dachl-card">
+            <span class="dachl-code">A · AT</span>
+            <div class="dachl-name">奥地利</div>
+            <div class="dachl-de">Österreich</div>
+            <div class="dachl-meta">首都 Wien · 欧元 €</div>
+            <div class="dachl-desc">中欧内陆联邦国；维也纳咖啡馆文化列入非遗，以古典音乐与阿尔卑斯风光著称。</div>
+          </div>
+          <div class="dachl-card">
+            <span class="dachl-code">CH</span>
+            <div class="dachl-name">瑞士</div>
+            <div class="dachl-de">die Schweiz</div>
+            <div class="dachl-meta">联邦城 Bern · 瑞郎 CHF</div>
+            <div class="dachl-desc">永久中立国，实行德、法、意、罗曼什四语并行；伯尔尼为事实首都，苏黎世为最大城市。</div>
+          </div>
+          <div class="dachl-card">
+            <span class="dachl-code">L · LI</span>
+            <div class="dachl-name">列支敦士登</div>
+            <div class="dachl-de">Liechtenstein</div>
+            <div class="dachl-meta">首都 Vaduz · 瑞郎 CHF</div>
+            <div class="dachl-desc">夹在瑞士与奥地利之间的袖珍君主立宪公国，唯一官方语言为德语。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-block">
+        <div class="sheet-head">
+          <h2>国家符号与历史坐标</h2>
+          <span class="sheet-tag">Symbole &amp; Geschichte</span>
+        </div>
+        <div class="bento-2">
+          <div class="k-card">
+            <h3 class="k-card-title">象征、制度与语言源流</h3>
+            <ul class="k-list">
+              <li><strong>三色国旗</strong>：自上而下为黑、红、金（<span class="de-term">Schwarz-Rot-Gold</span>），象征自由与统一传统。</li>
+              <li><strong>国徽与议会</strong>：国徽为黑羽红喙的联邦鹰（<span class="de-term">Bundesadler</span>）；联邦议院（<span class="de-term">Bundestag</span>）设于柏林国会大厦。</li>
+              <li><strong>联邦自治</strong>：16 个州在教育与文化事务上享有高度自治，各州开学与假期时间错峰安排。</li>
+              <li><strong>标准德语</strong>：印欧语系西日耳曼语支；16 世纪马丁·路德翻译德语圣经，为现代标准德语（<span class="de-term">Hochdeutsch</span>）奠基。</li>
+            </ul>
+          </div>
+          <div class="k-card">
+            <h3 class="k-card-title">六个必记年份</h3>
+            <div class="timeline-list">
+              <div class="tl-item"><span class="tl-year">1386</span><span><strong>海德堡大学</strong>（<span class="de-term">Universität Heidelberg</span>）建校，是德国现存最古老的大学。</span></div>
+              <div class="tl-item"><span class="tl-year">1810</span><span>巴伐利亚王储婚礼庆典催生首届<strong>慕尼黑十月节</strong>（<span class="de-term">Oktoberfest</span>）。</span></div>
+              <div class="tl-item"><span class="tl-year">1949</span><span>德意志联邦共和国（西德）与民主共和国（东德）先后成立。</span></div>
+              <div class="tl-item"><span class="tl-year">1989.11.9</span><span><strong>柏林墙倒塌</strong>（<span class="de-term">Mauerfall</span>），冷战象征落幕。</span></div>
+              <div class="tl-item"><span class="tl-year">1990.10.3</span><span><strong>两德统一日</strong>（<span class="de-term">Tag der Deutschen Einheit</span>），定为德国国庆日。</span></div>
+              <div class="tl-item"><span class="tl-year">2002</span><span>欧元纸币与硬币正式流通，取代德国马克（<span class="de-term">D-Mark</span>）。</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-block">
+        <div class="sheet-head">
+          <h2>饮食、礼仪与校园日常</h2>
+          <span class="sheet-tag">Alltag &amp; Gesellschaft</span>
+        </div>
+        <div class="bento-3">
+          <div class="k-card">
+            <h3 class="k-card-title">饮食与面包文化</h3>
+            <ul class="k-list">
+              <li><strong>冷热餐分工</strong>：传统上热餐在中午，晚餐多为简洁冷餐（<span class="de-term">Abendbrot</span>：切片面包配奶酪、火腿、腌黄瓜）。</li>
+              <li><strong>面包王国</strong>：拥有 300 余种面包与逾千种小圆面包，<span class="de-term">Deutsche Brotkultur</span> 列入德国非遗。</li>
+              <li><strong>地方风味</strong>：巴伐利亚白香肠（<span class="de-term">Weißwurst</span>）配甜芥末与碱水结（<span class="de-term">Brezel</span>），下午茶常配苹果蛋糕（<span class="de-term">Apfelkuchen</span>）。</li>
+            </ul>
+          </div>
+          <div class="k-card">
+            <h3 class="k-card-title">餐厅与社交礼仪</h3>
+            <ul class="k-list">
+              <li><strong>小费习惯</strong>：满意服务时通常给 5%–10%，直接报凑整金额或说 <span class="de-term">„Stimmt so!“</span>（不用找了）。</li>
+              <li><strong>结账与祝酒</strong>：服务员常问 <span class="de-term">getrennt</span>（AA 制）还是 <span class="de-term">zusammen</span>（一起付）；碰杯说 <span class="de-term">Prost!</span> / <span class="de-term">Zum Wohl!</span> 时须注视对方眼睛。</li>
+              <li><strong>周日静默与押金</strong>：周日商店歇业、避免噪音（<span class="de-term">Sonntagsruhe / Ruhetag</span>）；塑料瓶与易拉罐实行回收押金制（<span class="de-term">Pfand</span>）。</li>
+            </ul>
+          </div>
+          <div class="k-card">
+            <h3 class="k-card-title">教育与时间观念</h3>
+            <ul class="k-list">
+              <li><strong>高校体系</strong>：绝大多数公立大学免学费；大学食堂称 <span class="de-term">Mensa</span>，学年分冬、夏两学期（<span class="de-term">WS / SS</span>）。</li>
+              <li><strong>双元制教育</strong>：享誉全球的 <span class="de-term">Duales System</span>，将企业岗位实训与职业学校理论学习深度结合。</li>
+              <li><strong>报时陷阱</strong>：<span class="de-term">halb acht</span> 指 <strong>7:30</strong>（下一整点前半小时）；<span class="de-term">Viertel vor zwölf</span> 为 11:45，<span class="de-term">Viertel nach sechs</span> 为 6:15。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-block">
+        <div class="sheet-head">
+          <h2>德语语言机制速览</h2>
+          <span class="sheet-tag">Sprache &amp; Grammatik</span>
+        </div>
+        <div class="bento-2">
+          <div class="k-card">
+            <ul class="k-list">
+              <li><strong>名词大写与三性</strong>：所有名词首字母一律大写；分为阳性 <span class="de-term">der</span>、阴性 <span class="de-term">die</span>、中性 <span class="de-term">das</span>，背词务必连冠词一起记。</li>
+              <li><strong>键盘与变元音转写</strong>：德语区采用 <strong>QWERTZ</strong> 键盘（Y/Z 互换）；无法输入特殊字符时转写为 <span class="de-term">ä→ae, ö→oe, ü→ue, ß→ss</span>。</li>
+              <li><strong>称呼分寸</strong>：对师长、陌生人及正式场合用尊称 <span class="de-term">Sie</span>（句中永远大写）；同学与亲友间用 <span class="de-term">du</span>。</li>
+            </ul>
+          </div>
+          <div class="k-card">
+            <ul class="k-list">
+              <li><strong>动词第二位（V2）</strong>：陈述句变位动词永远占第 2 位；可分动词前缀与不定式甩至句末构成框形结构（<span class="de-term">Ich stehe um 7 Uhr auf.</span>）。</li>
+              <li><strong>否定分工</strong>：否定不带定冠词的名词用 <span class="de-term">kein</span>（<span class="de-term">keine Zeit</span>）；否定动词、形容词或整句用 <span class="de-term">nicht</span>。</li>
+              <li><strong>反驳否定问句</strong>：推翻带否定词的疑问句（<span class="de-term">Raucht sie nie?</span>）不能用 <span class="de-term">Ja</span>，必须回答 <span class="de-term">Doch!</span>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-block">
+        <div class="sheet-head">
+          <h2>语音十条铁律</h2>
+          <span class="sheet-tag">Phonetik · 10 Regeln</span>
+        </div>
+        <div class="rule-grid">
+          <div class="rule-item"><span class="rule-num">01</span><div class="rule-body"><strong>ei / ai vs ie</strong>：<span class="de-term">ei / ai</span> 读 <span class="ipa-inline">[aɪ]</span>（<span class="de-term">mein, Wein</span>），<span class="de-term">ie</span> 永远读长音 <span class="ipa-inline">[i:]</span>（<span class="de-term">sie, Bier</span>），绝不混淆。</div></div>
+          <div class="rule-item"><span class="rule-num">02</span><div class="rule-body"><strong>eu / äu 同音</strong>：均读圆唇复合元音 <span class="ipa-inline">[ɔʏ]</span>（<span class="de-term">Deutsch, heute, neun, Häuser</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">03</span><div class="rule-body"><strong>防英语干扰</strong>：<span class="de-term">w</span> 读 <span class="ipa-inline">[v]</span>，<span class="de-term">z / tz</span> 读 <span class="ipa-inline">[ts]</span>，<span class="de-term">j</span> 读 <span class="ipa-inline">[j]</span>（<span class="de-term">Wasser, Zeit, Junge</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">04</span><div class="rule-body"><strong>v 的双重读音</strong>：德语本族词读清音 <span class="ipa-inline">[f]</span>（<span class="de-term">Vater, viel, vier</span>），外来词读 <span class="ipa-inline">[v]</span>（<span class="de-term">Vase, Visum</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">05</span><div class="rule-body"><strong>词首 st / sp</strong>：词首或词干首必读卷舌 <span class="ipa-inline">[ʃt] / [ʃp]</span>（<span class="de-term">Straße, Sport</span>），词中尾读 <span class="ipa-inline">[st] / [sp]</span>（<span class="de-term">ist, Test</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">06</span><div class="rule-body"><strong>ch 与词尾 -ig</strong>：<span class="de-term">a, o, u, au</span> 后读 <span class="ipa-inline">[x]</span>（<span class="de-term">Buch, Woche</span>），其余及词尾 <span class="de-term">-ig</span> 读 <span class="ipa-inline">[ç]</span>（<span class="de-term">ich, wichtig</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">07</span><div class="rule-body"><strong>词尾清化</strong>：音节尾与词尾浊塞音清化：<span class="de-term">b→[p], d→[t], g→[k]</span>（<span class="de-term">gelb, Hund, Tag</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">08</span><div class="rule-body"><strong>长短元音与静音 h</strong>：元音后 <span class="de-term">h</span> 不发音且拉长元音（<span class="de-term">gehen, Uhr</span>）；双写辅音前读短元音。</div></div>
+          <div class="rule-item"><span class="rule-num">09</span><div class="rule-body"><strong>变元音与 th</strong>：<span class="de-term">ä / ö / ü</span> 保持口型紧张圆唇；<span class="de-term">th</span> 永远读 <span class="ipa-inline">[t]</span> 不咬舌（<span class="de-term">Theater, Thomas</span>）。</div></div>
+          <div class="rule-item"><span class="rule-num">10</span><div class="rule-body"><strong>句调规律</strong>：陈述句与 W-特殊疑问句句尾降调 ↘；无疑问词的一般疑问句句尾升调 ↗。</div></div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+// Bindings
+document.querySelectorAll("#main-nav button").forEach(b => {
+  b.onclick = () => {
+    stopAllAudio();
+    document.querySelectorAll("#main-nav button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    positionGlassThumb(document.getElementById("main-nav"), false);
+    state.mode = b.dataset.mode;
+    render();
+  };
+});
+
+function syncRateButtons() {
+  const cur = Number(state.rate);
+  document.querySelectorAll("#rate-seg button").forEach(b => {
+    b.classList.toggle("active", Math.abs(Number(b.dataset.rate) - cur) < 0.01);
+  });
+  positionGlassThumb(document.getElementById("rate-seg"), false);
+}
+document.querySelectorAll("#rate-seg button").forEach(b => {
+  b.onclick = () => {
+    state.rate = Number(b.dataset.rate);
+    try { localStorage.setItem("deutsch_study_rate", String(state.rate)); } catch {}
+    syncRateButtons();
+    applySpeedToPlayers();
+  };
+});
+
+loadProg();
+syncRateButtons();
+render();
+requestAnimationFrame(() => refreshAllThumbs(true));
+</script>
+<script src="/sync.js"></script>
+</body>
+</html>
